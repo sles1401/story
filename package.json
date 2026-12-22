@@ -1,0 +1,13 @@
+{
+  "name": "ruang-ide-menulis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Roda Ide & Studio Cerita web app with Playwright E2E tests",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0"
+  }
+}
