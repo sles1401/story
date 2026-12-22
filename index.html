@@ -292,10 +292,11 @@
 
     .wheel-wrapper {
       position: relative;
-      width: 320px;
-      height: 320px;
+      width: 360px;
+      height: 360px;
       max-width: 100%;
-      padding: 8px;
+      aspect-ratio: 1 / 1;
+      padding: 10px;
       border-radius: 50%;
       background: linear-gradient(145deg, #ffffff, #ede6d9);
       box-shadow: 0 14px 34px rgba(28, 25, 23, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.9);
@@ -910,19 +911,44 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
+    function wrapLabel(text, maxCharsPerLine = 15) {
+      const words = text.split(/\s+/);
+      const lines = [];
+      let current = "";
+      for (const word of words) {
+        const next = current ? `${current} ${word}` : word;
+        if (next.length <= maxCharsPerLine) {
+          current = next;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      if (lines.length > 2) {
+        return [lines[0], lines.slice(1).join(" ").slice(0, maxCharsPerLine - 1) + "…"];
+      }
+      return lines;
+    }
+
     function drawWheel() {
       const dpr = window.devicePixelRatio || 1;
-      const cssSize = 320;
-      if (canvas.width !== cssSize * dpr) {
-        canvas.width = cssSize * dpr;
-        canvas.height = cssSize * dpr;
+      const cssSize = canvas.clientWidth || 340;
+      if (canvas.width !== Math.round(cssSize * dpr)) {
+        canvas.width = Math.round(cssSize * dpr);
+        canvas.height = Math.round(cssSize * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const options = wheels[activeWheelKey].options;
       const cx = cssSize / 2;
       const cy = cssSize / 2;
-      const radius = cx - 8;
+      const radius = cx - 6;
+      const hubRadius = 20;
+      const innerSafe = hubRadius + 24;
+      const outerSafe = radius - 14;
+      const midRadius = (innerSafe + outerSafe) / 2;
+      const maxTextWidth = outerSafe - innerSafe;
 
       ctx.clearRect(0, 0, cssSize, cssSize);
 
@@ -949,25 +975,32 @@
         ctx.closePath();
         ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
         ctx.fill();
-        ctx.strokeStyle = "rgba(255,255,255,0.9)";
+        ctx.strokeStyle = "rgba(255,255,255,0.92)";
         ctx.lineWidth = 2;
         ctx.stroke();
 
+        const lines = wrapLabel(label, options.length <= 6 ? 18 : 15);
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(start + sliceAngle / 2);
-        ctx.textAlign = "right";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
         ctx.fillStyle = "#ffffff";
-        ctx.shadowColor = "rgba(0,0,0,0.4)";
+        ctx.shadowColor = "rgba(0,0,0,0.45)";
         ctx.shadowBlur = 3;
-        ctx.font = "700 11.5px Plus Jakarta Sans, sans-serif";
-        const shortLabel = label.length > 17 ? label.slice(0, 15) + "…" : label;
-        ctx.fillText(shortLabel, radius - 18, 4);
+        ctx.font = "700 11px Plus Jakarta Sans, sans-serif";
+
+        if (lines.length === 1) {
+          ctx.fillText(lines[0], midRadius, 0, maxTextWidth);
+        } else {
+          ctx.fillText(lines[0], midRadius, -6.5, maxTextWidth);
+          ctx.fillText(lines[1], midRadius, 6.5, maxTextWidth);
+        }
         ctx.restore();
       });
 
       ctx.beginPath();
-      ctx.arc(cx, cy, 22, 0, Math.PI * 2);
+      ctx.arc(cx, cy, hubRadius, 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff";
       ctx.fill();
       ctx.lineWidth = 3;
