@@ -412,6 +412,14 @@
             <button class="btn btn-secondary btn-small" id="resetTimerBtn">Reset</button>
           </div>
 
+          <div class="spark-box" style="padding: 12px; margin-bottom: 12px;">
+            <div class="spark-label" style="margin-bottom: 8px;">Panduan 3 Pertanyaan (Opsional)</div>
+            <input type="text" id="guidePremise" placeholder="1. Intinya apa? (Siapa ingin apa, tapi terhalang apa...)" style="margin-bottom: 8px;" />
+            <input type="text" id="guideConflict" placeholder="2. Kenapa menarik / tegang? (Konflik atau kejutan utama)" style="margin-bottom: 8px;" />
+            <input type="text" id="guideEnding" placeholder="3. Akhir / pesan utama? (Pembaca pulang bawa apa?)" style="margin-bottom: 8px;" />
+            <button class="btn btn-secondary btn-small" id="mergeGuideBtn">Gabungkan ke Draf</button>
+          </div>
+
           <input type="text" id="draftTitle" placeholder="Judul sementara atau premis..." style="margin-bottom:10px;" />
           <textarea id="draftBody" placeholder="Hasil putaran roda atau catatan ide mentahmu akan muncul di sini..."></textarea>
 
@@ -817,9 +825,38 @@
       document.getElementById("startTimerBtn").textContent = "Mulai 3 Menit";
     });
 
+    function buildGuideText() {
+      const p = document.getElementById("guidePremise").value.trim();
+      const c = document.getElementById("guideConflict").value.trim();
+      const e = document.getElementById("guideEnding").value.trim();
+      const parts = [];
+      if (p) parts.push(`- Inti/Premis: ${p}`);
+      if (c) parts.push(`- Konflik/Menariknya: ${c}`);
+      if (e) parts.push(`- Akhir/Pesan: ${e}`);
+      return parts.join("\n");
+    }
+
+    document.getElementById("mergeGuideBtn").addEventListener("click", () => {
+      const guideText = buildGuideText();
+      if (!guideText) {
+        setStatus("Isi minimal satu pertanyaan panduan dulu.");
+        return;
+      }
+      const bodyInput = document.getElementById("draftBody");
+      bodyInput.value = bodyInput.value.trim() ? `${bodyInput.value.trim()}\n\n${guideText}` : guideText;
+      document.getElementById("guidePremise").value = "";
+      document.getElementById("guideConflict").value = "";
+      document.getElementById("guideEnding").value = "";
+      setStatus("Panduan 3 pertanyaan digabungkan ke draf.");
+    });
+
     document.getElementById("saveIdeaBtn").addEventListener("click", () => {
       const title = document.getElementById("draftTitle").value.trim() || `Ide ${wheels[activeWheelKey].label}`;
-      const body = document.getElementById("draftBody").value.trim();
+      const guideText = buildGuideText();
+      let body = document.getElementById("draftBody").value.trim();
+      if (guideText) {
+        body = body ? `${body}\n\n${guideText}` : guideText;
+      }
       if (!body) {
         setStatus("Tulis dulu isi idenya sebelum disimpan.");
         return;
@@ -836,6 +873,9 @@
       saveIdeas(ideas);
       document.getElementById("draftTitle").value = "";
       document.getElementById("draftBody").value = "";
+      document.getElementById("guidePremise").value = "";
+      document.getElementById("guideConflict").value = "";
+      document.getElementById("guideEnding").value = "";
       renderIdeas();
       setStatus("Ide berhasil disimpan!");
     });
