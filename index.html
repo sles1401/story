@@ -3,105 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Ide — Roda Ide & Studio Cerita</title>
+  <title>Ruang Ide — Roda Ide &amp; Studio Cerita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f3ec;
-      --surface: #fffdf9;
-      --surface-muted: #efe9dc;
-      --text: #22201c;
-      --text-muted: #6b6459;
-      --accent: #b85d3b;
-      --accent-hover: #9c4a2b;
-      --border: #dfd6c7;
-      --success: #2f6f4e;
-      --shadow: 0 8px 24px rgba(34, 32, 28, 0.06);
-      --radius: 14px;
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --surface-soft: #f4f0e8;
+      --surface-tint: #fcf9f3;
+      --text: #1c1917;
+      --text-muted: #78716c;
+      --accent: #c2410c;
+      --accent-soft: #fff1eb;
+      --accent-hover: #9a3412;
+      --border: rgba(28, 25, 23, 0.09);
+      --border-strong: rgba(28, 25, 23, 0.16);
+      --success: #15803d;
+      --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.05);
+      --shadow-md: 0 10px 30px -10px rgba(28, 25, 23, 0.08), 0 4px 10px -4px rgba(28, 25, 23, 0.04);
+      --radius: 18px;
+      --radius-sm: 12px;
     }
 
     * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(234, 88, 12, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(16, 185, 129, 0.05), transparent 34%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 26px 20px 56px;
+      padding: 28px 22px 64px;
     }
 
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-end;
-      gap: 14px;
-      margin-bottom: 22px;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 26px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
     h1 {
       margin: 0;
-      font-size: 1.85rem;
-      letter-spacing: -0.02em;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--text);
     }
 
     .subtitle {
-      margin: 4px 0 0;
+      margin: 0;
       color: var(--text-muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .nav-tabs {
-      display: flex;
-      gap: 8px;
+      display: inline-flex;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
       flex-wrap: wrap;
     }
 
     .nav-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px 18px;
       border-radius: 999px;
       cursor: pointer;
-      font-weight: 700;
-      font-size: 0.9rem;
-      transition: all 0.15s ease;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
     }
 
     .nav-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
     }
 
-    .view { display: none; }
+    .view { display: none; animation: fadeIn 0.2s ease; }
     .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--surface);
-      color: var(--text);
-      padding: 7px 13px;
+      color: var(--text-muted);
+      padding: 8px 15px;
       border-radius: 999px;
       cursor: pointer;
+      font-family: inherit;
       font-weight: 600;
-      font-size: 0.86rem;
-      transition: all 0.15s ease;
+      font-size: 0.85rem;
+      transition: all 0.16s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
     }
 
     .tab-btn.active {
@@ -113,11 +156,11 @@
     .grid {
       display: grid;
       grid-template-columns: 1.12fr 0.88fr;
-      gap: 20px;
+      gap: 22px;
       align-items: start;
     }
 
-    @media (max-width: 880px) {
+    @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
     }
 
@@ -125,24 +168,32 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-soft {
+      background: var(--surface-tint);
     }
 
     .card h2 {
       margin: 0 0 6px;
-      font-size: 1.15rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
 
     .card h3 {
-      margin: 14px 0 6px;
-      font-size: 1rem;
+      margin: 18px 0 6px;
+      font-size: 0.98rem;
+      font-weight: 700;
     }
 
     .card-desc {
-      margin: 0 0 14px;
+      margin: 0 0 16px;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
 
     .row {
@@ -155,88 +206,113 @@
 
     input[type="text"], input[type="password"], select, textarea {
       width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
       font-family: inherit;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       background: #fff;
       color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    select { width: auto; min-width: 210px; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
+    }
+
+    select { width: auto; min-width: 220px; cursor: pointer; }
 
     textarea {
-      min-height: 96px;
+      min-height: 104px;
       resize: vertical;
     }
 
     label.field-label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
-      margin: 10px 0 4px;
+      margin: 12px 0 5px;
     }
 
     .btn {
       border: none;
-      border-radius: 10px;
-      padding: 10px 15px;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-family: inherit;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.05s ease;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn:active { transform: translateY(1px); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
+      box-shadow: 0 4px 12px rgba(194, 65, 12, 0.24);
     }
 
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.3);
+    }
 
     .btn-secondary {
-      background: var(--surface-muted);
+      background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    .btn-small {
-      padding: 6px 11px;
-      font-size: 0.82rem;
-      border-radius: 8px;
+    .btn-secondary:hover:not(:disabled) {
+      background: #ebe5d9;
     }
 
+    .btn-small {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 9px;
+    }
+
+    /* Roda Ide */
     .wheel-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      margin: 8px 0 14px;
+      gap: 16px;
+      margin: 6px 0 16px;
     }
 
     .wheel-wrapper {
       position: relative;
-      width: 300px;
-      height: 300px;
+      width: 320px;
+      height: 320px;
       max-width: 100%;
+      padding: 8px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #ffffff, #ede6d9);
+      box-shadow: 0 14px 34px rgba(28, 25, 23, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.9);
     }
 
     .wheel-pointer {
       position: absolute;
-      top: -10px;
+      top: -6px;
       left: 50%;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
+      border-left: 13px solid transparent;
+      border-right: 13px solid transparent;
       border-top: 24px solid var(--text);
-      z-index: 2;
+      z-index: 3;
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.2));
     }
 
     canvas#wheelCanvas {
@@ -244,30 +320,37 @@
       height: 100%;
       display: block;
       border-radius: 50%;
-      box-shadow: 0 8px 24px rgba(34, 32, 28, 0.12);
     }
 
-    .wheel-result, .box-muted {
+    .wheel-result {
       width: 100%;
-      background: var(--surface-muted);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
+      background: linear-gradient(135deg, var(--accent-soft), #fff8f3);
+      border: 1px solid rgba(194, 65, 12, 0.18);
+      border-radius: 14px;
+      padding: 15px 18px;
+      text-align: center;
     }
 
-    .wheel-result { text-align: center; }
+    .box-muted {
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
 
     .spark-label {
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
       font-weight: 700;
     }
 
     .wheel-result-value {
-      font-size: 1.06rem;
-      font-weight: 700;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
       margin-top: 4px;
       color: var(--accent);
     }
@@ -275,7 +358,7 @@
     .chip-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
       margin-top: 10px;
     }
 
@@ -283,11 +366,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--surface-muted);
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 0.82rem;
+      padding: 5px 11px;
+      font-size: 0.81rem;
+      font-weight: 500;
     }
 
     .chip button {
@@ -296,41 +380,53 @@
       cursor: pointer;
       color: var(--text-muted);
       font-weight: 700;
-      padding: 0;
+      padding: 0 2px;
+      line-height: 1;
     }
 
+    .chip button:hover { color: var(--accent); }
+
     .prompt-pill {
-      background: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      font-style: italic;
+      background: var(--surface-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      font-size: 0.93rem;
+      color: var(--text);
     }
 
     .timer-badge {
-      display: inline-block;
-      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--surface-muted);
-      font-size: 0.84rem;
+      background: var(--accent-soft);
+      border: 1px solid rgba(194, 65, 12, 0.2);
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--accent);
+      font-variant-numeric: tabular-nums;
     }
 
     .idea-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 540px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+      max-height: 600px;
       overflow-y: auto;
     }
 
     .idea-card {
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .idea-meta {
@@ -338,53 +434,66 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 6px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
     .tag {
-      background: var(--surface-muted);
-      padding: 2px 8px;
+      background: var(--surface-soft);
+      padding: 3px 9px;
       border-radius: 999px;
       font-weight: 600;
       color: var(--text);
     }
 
-    .idea-title { font-weight: 700; margin-bottom: 4px; }
-    .idea-body { font-size: 0.9rem; color: var(--text-muted); white-space: pre-wrap; }
+    .idea-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      font-size: 1.04rem;
+      margin-bottom: 4px;
+    }
+
+    .idea-body {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
 
     .ai-output {
       background: #fff;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px;
-      font-size: 0.92rem;
+      border-radius: 12px;
+      padding: 15px;
+      font-size: 0.9rem;
       white-space: pre-wrap;
-      min-height: 120px;
+      min-height: 150px;
+      line-height: 1.6;
     }
 
     .status-msg {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--success);
       font-weight: 600;
       min-height: 20px;
     }
 
     .empty-state {
+      grid-column: 1 / -1;
       text-align: center;
-      padding: 26px 12px;
+      padding: 36px 16px;
       color: var(--text-muted);
       font-size: 0.92rem;
+      background: var(--surface-soft);
+      border-radius: 14px;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
+      <div class="brand">
         <h1>Ruang Ide Menulis</h1>
-        <p class="subtitle">Temukan ide lewat roda, kembangkan karakter &amp; alur sendiri, lalu minta AI jadi rekan diskusi saat macet.</p>
+        <p class="subtitle">Putar roda pemicu, susun karakter &amp; alurmu sendiri, dan jadikan AI rekan diskusi saat macet.</p>
       </div>
       <nav class="nav-tabs" aria-label="Navigasi utama">
         <button class="nav-btn active" data-view="wheelView">1. Roda Ide</button>
@@ -412,13 +521,13 @@
           <div class="wheel-stage">
             <div class="wheel-wrapper">
               <div class="wheel-pointer" aria-hidden="true"></div>
-              <canvas id="wheelCanvas" width="360" height="360"></canvas>
+              <canvas id="wheelCanvas" width="380" height="380"></canvas>
             </div>
 
             <div class="row" style="justify-content: center; margin-bottom: 0;">
               <button class="btn btn-primary" id="spinBtn">Putar Roda</button>
               <button class="btn btn-secondary" id="sendToStudioBtn" disabled>Kembangkan di Studio &rarr;</button>
-              <button class="btn btn-secondary" id="addToDraftBtn" disabled>Masukkan ke Draf</button>
+              <button class="btn btn-secondary" id="addToDraftBtn" disabled>Catat Cepat</button>
             </div>
 
             <div class="wheel-result">
@@ -427,7 +536,7 @@
             </div>
           </div>
 
-          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+          <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);">
             <div class="row" style="margin-bottom: 6px;">
               <input type="text" id="newOptionInput" placeholder="Tambah opsi baru ke roda ini..." style="flex: 1;" />
               <button class="btn btn-secondary btn-small" id="addOptionBtn">+ Tambah</button>
@@ -438,7 +547,7 @@
 
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-            <h2 style="margin:0;">Pemanasan 3 Menit &amp; Catatan Cepat</h2>
+            <h2 style="margin:0;">Pemanasan 3 Menit</h2>
             <span class="timer-badge" id="timerDisplay">03:00</span>
           </div>
           <p class="card-desc">Tulis bebas tanpa mengedit sampai waktu habis untuk memancing ingatan atau ide mentah.</p>
@@ -464,7 +573,7 @@
 
     <!-- VIEW 2: STUDIO CERITA -->
     <section id="studioView" class="view">
-      <div class="card" style="margin-bottom: 20px;">
+      <div class="card" style="margin-bottom: 22px; padding: 16px 20px;">
         <div class="row" style="justify-content: space-between; margin-bottom: 0;">
           <div class="row" style="margin-bottom: 0; flex: 1;">
             <select id="projectSelect" aria-label="Pilih proyek cerita"></select>
@@ -477,17 +586,16 @@
       </div>
 
       <div class="grid">
-        <!-- Kolom Kiri: Struktur Cerita -->
-        <div style="display: flex; flex-direction: column; gap: 20px;">
+        <div style="display: flex; flex-direction: column; gap: 22px;">
           <div class="card">
             <h2>A. Inti Ide &amp; Karakter</h2>
-            <p class="card-desc">Isi dengan suaramu sendiri. Data cerita tersimpan otomatis di browser setiap kali kamu mengetik.</p>
+            <p class="card-desc">Isi dengan suaramu sendiri. Semua catatan otomatis tersimpan di browser setiap kali kamu mengetik.</p>
 
             <label class="field-label" for="storyTitle">Judul / Tema Cerita</label>
             <input type="text" id="storyTitle" placeholder="Misal: Obrolan di Warung Kopi Tengah Malam" />
 
             <label class="field-label" for="storyPremise">Ide Awal / Premis (1–2 kalimat)</label>
-            <textarea id="storyPremise" style="min-height: 70px;" placeholder="Cerita tentang apa ini, dan pengalaman apa yang ingin kamu bagikan?"></textarea>
+            <textarea id="storyPremise" style="min-height: 76px;" placeholder="Cerita tentang apa ini, dan pengalaman apa yang ingin kamu bagikan?"></textarea>
 
             <h3>Karakter Utama (3 Hal Penting)</h3>
             <label class="field-label" for="charName">Siapa tokohnya?</label>
@@ -505,7 +613,7 @@
 
           <div class="card">
             <h2>B. Alur 4 Titik &amp; Draf Tulisanmu</h2>
-            <p class="card-desc">Susun kerangka alur singkat sebelum mulai menulis paragrafnya.</p>
+            <p class="card-desc">Susun kerangka singkat agar tidak kehilangan arah di tengah cerita.</p>
 
             <label class="field-label" for="plotStart">1. Awal (Situasi normal sebelum masalah muncul)</label>
             <input type="text" id="plotStart" placeholder="Kondisi keseharian sebelum kejadian..." />
@@ -520,18 +628,17 @@
             <input type="text" id="plotEnd" placeholder="Apa yang berubah di akhir cerita?" />
 
             <label class="field-label" for="storyDraft">C. Draf Cerita (Suaramu Sendiri)</label>
-            <textarea id="storyDraft" style="min-height: 170px;" placeholder="Mulai tulis ceritamu di sini dengan gaya bahasamu sendiri..."></textarea>
+            <textarea id="storyDraft" style="min-height: 180px;" placeholder="Mulai tulis ceritamu di sini dengan gaya bahasamu sendiri..."></textarea>
           </div>
         </div>
 
-        <!-- Kolom Kanan: Rekan Diskusi AI (Bukan Full-AI) -->
-        <div class="card">
+        <div class="card card-soft">
           <h2>Rekan Diskusi AI (Bukan Full-AI)</h2>
           <p class="card-desc">AI hanya memberi <strong>pertanyaan pemancing &amp; 3 opsi arah singkat</strong> berdasarkan catatanmu—bukan menulis seluruh cerita menggantikanmu.</p>
 
           <div class="box-muted" style="margin-bottom: 14px;">
-            <div class="spark-label" style="margin-bottom: 6px;">Pengaturan Asisten</div>
-            <label class="field-label" for="geminiKeyInput" style="margin-top: 4px;">Gemini API Key (Opsional — kosongkan jika ingin mode salin prompt)</label>
+            <div class="spark-label" style="margin-bottom: 4px;">Pengaturan Asisten</div>
+            <label class="field-label" for="geminiKeyInput" style="margin-top: 4px;">Gemini API Key (Opsional — kosongkan untuk mode salin prompt)</label>
             <input type="password" id="geminiKeyInput" placeholder="AIza... (disimpan lokal di browser saja)" />
           </div>
 
@@ -561,7 +668,7 @@
         </div>
         <p class="card-desc">Kumpulan ide cepat dari Roda Ide. Kamu bisa kirim ide mana pun ke Studio Cerita untuk dikembangkan.</p>
 
-        <div class="row">
+        <div class="row" style="margin-bottom: 16px;">
           <input type="text" id="searchInput" placeholder="Cari ide atau kategori..." />
         </div>
 
@@ -652,8 +759,8 @@
     ];
 
     const SLICE_COLORS = [
-      "#d97f57", "#e8b474", "#7fa18b", "#6f8fa6",
-      "#c96d6d", "#a685a3", "#d49b6a", "#5f8c85"
+      "#c2593f", "#d98a4e", "#6b8f71", "#5a7d9a",
+      "#b56576", "#8c7aa9", "#c89b3c", "#4d8b84"
     ];
 
     const IDEAS_KEY = "ruang_ide_menulis_v1";
@@ -730,7 +837,6 @@
       localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
     }
 
-    /* NAVIGASI VIEW */
     function switchView(viewId) {
       document.querySelectorAll(".nav-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.view === viewId);
@@ -744,22 +850,21 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
-    /* RODA IDE */
     function drawWheel() {
       const options = wheels[activeWheelKey].options;
       const cx = canvas.width / 2;
       const cy = canvas.height / 2;
-      const radius = cx - 8;
+      const radius = cx - 6;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       if (options.length === 0) {
-        ctx.fillStyle = "#efe9dc";
+        ctx.fillStyle = "#f4f0e8";
         ctx.beginPath();
         ctx.arc(cx, cy, radius, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#6b6459";
-        ctx.font = "600 15px Segoe UI, sans-serif";
+        ctx.fillStyle = "#78716c";
+        ctx.font = "600 15px Plus Jakarta Sans, sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("Tambahkan minimal 1 opsi", cx, cy);
         return;
@@ -776,7 +881,7 @@
         ctx.closePath();
         ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
         ctx.fill();
-        ctx.strokeStyle = "#fffdf9";
+        ctx.strokeStyle = "rgba(255,255,255,0.85)";
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
@@ -785,19 +890,24 @@
         ctx.rotate(start + sliceAngle / 2);
         ctx.textAlign = "right";
         ctx.fillStyle = "#ffffff";
-        ctx.font = "600 13px Segoe UI, sans-serif";
-        const shortLabel = label.length > 20 ? label.slice(0, 18) + "…" : label;
-        ctx.fillText(shortLabel, radius - 14, 5);
+        ctx.font = "600 13px Plus Jakarta Sans, sans-serif";
+        const shortLabel = label.length > 21 ? label.slice(0, 19) + "…" : label;
+        ctx.fillText(shortLabel, radius - 16, 5);
         ctx.restore();
       });
 
       ctx.beginPath();
-      ctx.arc(cx, cy, 20, 0, Math.PI * 2);
-      ctx.fillStyle = "#fffdf9";
+      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
       ctx.fill();
       ctx.lineWidth = 3;
-      ctx.strokeStyle = "#22201c";
+      ctx.strokeStyle = "#1c1917";
       ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+      ctx.fillStyle = "#c2410c";
+      ctx.fill();
     }
 
     function spinWheel() {
@@ -907,7 +1017,6 @@
       setStudioStatus("Proyek cerita baru dibuat dari hasil roda!");
     });
 
-    /* TIMER & BANK IDE */
     function setWarmupPrompt() {
       document.getElementById("warmupPrompt").textContent = WARMUPS[Math.floor(Math.random() * WARMUPS.length)];
     }
@@ -991,13 +1100,15 @@
         .map(
           (idea) => `
           <article class="idea-card">
-            <div class="idea-meta">
-              <span class="tag">${escapeHtml(idea.modeLabel)}</span>
-              <span>${idea.date}</span>
+            <div>
+              <div class="idea-meta">
+                <span class="tag">${escapeHtml(idea.modeLabel)}</span>
+                <span>${idea.date}</span>
+              </div>
+              <div class="idea-title">${escapeHtml(idea.title)}</div>
+              <div class="idea-body">${escapeHtml(idea.body)}</div>
             </div>
-            <div class="idea-title">${escapeHtml(idea.title)}</div>
-            <div class="idea-body">${escapeHtml(idea.body)}</div>
-            <div class="row" style="margin-top: 10px; margin-bottom: 0;">
+            <div class="row" style="margin-bottom: 0;">
               <button class="btn btn-secondary btn-small" onclick="promoteIdeaToStudio('${idea.id}')">Kembangkan di Studio</button>
               <button class="btn btn-secondary btn-small" onclick="deleteIdea('${idea.id}')">Hapus</button>
             </div>
@@ -1034,7 +1145,6 @@
       downloadText("bank-ide-menulis.md", `# Bank Ide Menulis\n\n${md}`);
     });
 
-    /* STUDIO CERITA */
     const STUDIO_FIELDS = [
       ["storyTitle", "title"],
       ["storyPremise", "premise"],
@@ -1121,7 +1231,6 @@
       setStudioStatus("Cerita diekspor ke Markdown.");
     });
 
-    /* ASISTEN AI PENDAMPING (BUKAN FULL-AI) */
     const keyInput = document.getElementById("geminiKeyInput");
     keyInput.value = localStorage.getItem(GEMINI_KEY_STORAGE) || "";
     keyInput.addEventListener("input", () => {
