@@ -50,6 +50,33 @@ test.describe("Ruang Ide Menulis E2E", () => {
     await page.click('button:has-text("Jembatani ke Akhir")');
     await expect(page.locator("#aiOutputBox")).toContainText("Mode Prompt Siap Salin");
     await expect(page.locator("#aiOutputBox")).toContainText("Kopi Terakhir di Stasiun");
+
+    // Uji Generate Ide Karakter (AI) dengan mock API response
+    await page.route("**/generativelanguage.googleapis.com/**", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          candidates: [{
+            content: {
+              parts: [{
+                text: JSON.stringify({
+                  charName: "Nadia, desainer junior yang kelelahan",
+                  charWant: "Menikmati akhir pekan tanpa pesan kerja",
+                  charFlaw: "Selalu merasa bersalah saat menolak permintaan orang",
+                  charHabit: "Menyimpan struk belanja di saku jaket kiri"
+                })
+              }]
+            }
+          }]
+        })
+      });
+    });
+
+    await page.fill("#geminiKeyInput", "AIzaFakeKeyForTest");
+    await page.click("#genCharAiBtn");
+    await expect(page.locator("#charName")).toHaveValue("Nadia, desainer junior yang kelelahan");
+    await expect(page.locator("#charHabit")).toHaveValue("Menyimpan struk belanja di saku jaket kiri");
   });
 
   test("3. Buku Refleksi: tambah bab baru, isi refleksi, persist, dan rapikan kejelasan", async ({ page }) => {

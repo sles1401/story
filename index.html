@@ -599,7 +599,10 @@
             <label class="field-label" for="storyPremise">Ide Awal / Premis (1–2 kalimat)</label>
             <textarea id="storyPremise" style="min-height: 76px;" placeholder="Cerita tentang apa ini, dan pengalaman apa yang ingin kamu bagikan?"></textarea>
 
-            <h3>Karakter Utama (3 Hal Penting)</h3>
+            <div class="row" style="justify-content: space-between; margin-top: 18px; margin-bottom: 6px;">
+              <h3 style="margin: 0;">Karakter Utama (3 Hal Penting)</h3>
+              <button class="btn btn-primary btn-small" id="genCharAiBtn" type="button">Generate Ide Karakter (AI)</button>
+            </div>
             <label class="field-label" for="charName">Siapa tokohnya?</label>
             <input type="text" id="charName" placeholder="Misal: Aku sendiri / Raka, pekerja lepas yang lagi capek" />
 
@@ -1333,6 +1336,52 @@
       const slug = (p.title || "cerita").toLowerCase().replace(/[^a-z0-9]+/g, "-");
       downloadText(`${slug}.md`, md);
       setStudioStatus("Cerita diekspor ke Markdown.");
+    });
+
+    document.getElementById("genCharAiBtn").addEventListener("click", async () => {
+      const apiKey = document.getElementById("geminiKeyInput").value.trim();
+      const p = getActiveProject();
+      const output = document.getElementById("aiOutputBox");
+      if (!apiKey) {
+        output.textContent = "Masukkan Gemini API Key kamu di kolom 'Pengaturan Asisten' di sebelah kanan untuk langsung generate ide karakter otomatis.";
+        document.getElementById("geminiKeyInput").focus();
+        setStudioStatus("Masukkan Gemini API Key dulu ya.");
+        return;
+      }
+
+      const btn = document.getElementById("genCharAiBtn");
+      btn.disabled = true;
+      btn.textContent = "Generating...";
+      setStudioStatus("Sedang membuat ide karakter dengan AI...");
+
+      const promptText = `Buatkan 1 ide karakter utama yang realistis, manusiawi, dan cocok dengan cerita berbasis pengalaman/kehidupan nyata.\nJudul/Tema: ${p.title || "-"}\nPremis: ${p.premise || "-"}\n\nBalas HANYA dalam format JSON valid dengan 4 kunci: charName, charWant, charFlaw, charHabit (bahasa Indonesia singkat, masing-masing 1 kalimat).`;
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const parsed = JSON.parse(raw.replace(/```json|```/g, "").trim());
+        p.charName = parsed.charName || p.charName;
+        p.charWant = parsed.charWant || p.charWant;
+        p.charFlaw = parsed.charFlaw || p.charFlaw;
+        p.charHabit = parsed.charHabit || p.charHabit;
+        saveProjects();
+        loadActiveProjectToForm();
+        setStudioStatus("Ide karakter berhasil diisi oleh AI! Silakan edit sesuai gayamu.");
+      } catch (err) {
+        output.textContent = `Gagal generate karakter: ${err.message}`;
+        setStudioStatus("Gagal generate karakter.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate Ide Karakter (AI)";
+      }
     });
 
     const keyInput = document.getElementById("geminiKeyInput");
