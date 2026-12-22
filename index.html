@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Ide — Roda Ide Menulis</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --surface: #fffdf9;
+      --surface-muted: #efe9dc;
+      --text: #22201c;
+      --text-muted: #6b6459;
+      --accent: #b85d3b;
+      --accent-hover: #9c4a2b;
+      --border: #dfd6c7;
+      --success: #2f6f4e;
+      --shadow: 0 8px 24px rgba(34, 32, 28, 0.06);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.85rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .card-desc {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+
+    .btn-secondary {
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-small {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* Roda Ide */
+    .wheel-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 10px 0 14px;
+    }
+
+    .wheel-wrapper {
+      position: relative;
+      width: 310px;
+      height: 310px;
+      max-width: 100%;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid var(--text);
+      z-index: 2;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+    }
+
+    canvas#wheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(34, 32, 28, 0.12);
+    }
+
+    .wheel-result {
+      width: 100%;
+      background: var(--surface-muted);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .wheel-result-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .wheel-result-value {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--accent);
+    }
+
+    .custom-editor {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+    }
+
+    .chip button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 0;
+      line-height: 1;
+    }
+
+    .prompt-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .timer-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .idea-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 640px;
+      overflow-y: auto;
+    }
+
+    .idea-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .idea-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .tag {
+      background: var(--surface-muted);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .idea-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .idea-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .idea-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      color: var(--success);
+      font-weight: 600;
+      min-height: 20px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Roda Ide Menulis</h1>
+        <p class="subtitle">Pilih jenis roda sesuai tulisanmu, putar untuk dapat pemicu ide, lalu kembangkan di draf.</p>
+      </div>
+      <div class="tabs" id="wheelTabs" role="tablist">
+        <button class="tab-btn active" data-wheel="pemantik">Pemantik Cerita</button>
+        <button class="tab-btn" data-wheel="genre">Genre & Suasana</button>
+        <button class="tab-btn" data-wheel="gaya">Sudut Pandang</button>
+        <button class="tab-btn" data-wheel="artikel">Topik Artikel/Konten</button>
+        <button class="tab-btn" data-wheel="kustom">Opsi Sendiri</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- Kolom Kiri: Roda Ide & Draf Cepat -->
+      <div style="display: flex; flex-direction: column; gap: 20px;">
+        <section class="card">
+          <h2>1. Putar Roda Ide</h2>
+          <p class="card-desc">Ganti tab di atas untuk memilih opsi roda yang berbeda, atau edit daftar pilihannya langsung di bawah.</p>
+
+          <div class="wheel-stage">
+            <div class="wheel-wrapper">
+              <div class="wheel-pointer" aria-hidden="true"></div>
+              <canvas id="wheelCanvas" width="360" height="360"></canvas>
+            </div>
+
+            <div class="row" style="justify-content: center; margin-bottom: 0;">
+              <button class="btn btn-primary" id="spinBtn">Putar Roda</button>
+              <button class="btn btn-secondary" id="addToDraftBtn" disabled>Masukkan ke Draf</button>
+            </div>
+
+            <div class="wheel-result">
+              <div class="wheel-result-label" id="resultCategory">Hasil Putaran</div>
+              <div class="wheel-result-value" id="resultValue">Klik "Putar Roda" untuk mulai</div>
+            </div>
+          </div>
+
+          <div class="custom-editor">
+            <div class="row" style="margin-bottom: 6px;">
+              <input type="text" id="newOptionInput" placeholder="Tambah opsi baru ke roda ini..." style="flex: 1;" />
+              <button class="btn btn-secondary btn-small" id="addOptionBtn">+ Tambah</button>
+            </div>
+            <div class="chip-list" id="optionChips"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+            <h2 style="margin:0;">2. Draf Cepat & Pemanasan</h2>
+            <span class="timer-badge" id="timerDisplay">03:00</span>
+          </div>
+          <p class="card-desc">Gabungkan beberapa hasil putaran roda di sini, lalu tulis bebas selama 3 menit tanpa mengedit.</p>
+
+          <div class="prompt-pill" id="warmupPrompt"></div>
+
+          <div class="row">
+            <button class="btn btn-secondary btn-small" id="newPromptBtn">Ganti Pemancing</button>
+            <button class="btn btn-secondary btn-small" id="startTimerBtn">Mulai 3 Menit</button>
+            <button class="btn btn-secondary btn-small" id="resetTimerBtn">Reset</button>
+          </div>
+
+          <input type="text" id="draftTitle" placeholder="Judul sementara atau premis..." style="margin-bottom:10px;" />
+          <textarea id="draftBody" placeholder="Hasil putaran roda atau catatan ide mentahmu akan muncul di sini..."></textarea>
+
+          <div class="row" style="margin-top:12px; margin-bottom:4px; justify-content:space-between;">
+            <button class="btn btn-primary" id="saveIdeaBtn">Simpan ke Bank Ide</button>
+            <span class="status-msg" id="statusMsg"></span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Kolom Kanan: Bank Ide -->
+      <section class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <h2 style="margin:0;">3. Bank Ide Tersimpan</h2>
+          <button class="btn btn-secondary btn-small" id="exportMdBtn">Ekspor .md</button>
+        </div>
+        <p class="card-desc">Semua ide tersimpan otomatis di browser dan bisa diekspor ke file Markdown.</p>
+
+        <div class="row">
+          <input type="text" id="searchInput" placeholder="Cari ide atau kategori..." />
+        </div>
+
+        <div class="idea-list" id="ideaList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_WHEELS = {
+      pemantik: {
+        label: "Pemantik Cerita",
+        options: [
+          "Surat tanpa pengirim",
+          "Kereta terakhir malam",
+          "Kunci asing di saku",
+          "Rahasia masa kecil",
+          "Janji yang terlupa",
+          "Kafe 24 jam",
+          "Barang aneh pasar loak",
+          "Pesan suara salah kirim"
+        ]
+      },
+      genre: {
+        label: "Genre & Suasana",
+        options: [
+          "Misteri Harian",
+          "Drama Hangat",
+          "Sci-Fi Ringan",
+          "Slice of Life",
+          "Komedi Situasi",
+          "Realisme Magis",
+          "Thriller Psikologis",
+          "Petualangan Singkat"
+        ]
+      },
+      gaya: {
+        label: "Sudut Pandang",
+        options: [
+          "Orang Pertama (Aku)",
+          "Catatan Buku Harian",
+          "Full Dialog",
+          "Surat Terbuka",
+          "Kilas Balik",
+          "Pengamat Netral"
+        ]
+      },
+      artikel: {
+        label: "Topik Artikel / Konten",
+        options: [
+          "Kebiasaan kecil harian",
+          "Pelajaran dari gagal",
+          "Mitos vs Realitas",
+          "Tips 3 langkah",
+          "Cerita balik layar",
+          "Opini jujur"
+        ]
+      },
+      kustom: {
+        label: "Opsi Sendiri",
+        options: [
+          "Ide proyek pertama",
+          "Karakter favorit",
+          "Konflik keluarga",
+          "Momen paling lucu"
+        ]
+      }
+    };
+
+    const WARMUPS = [
+      "Mulai dengan kalimat: 'Seharusnya aku tidak membuka laci itu malam ini.'",
+      "Bayangkan dua orang yang saling canggung harus berbagi payung selama 10 menit. Apa yang mereka bicarakan?",
+      "Tulis 3 hal yang akhir-akhir ini sering membuatmu penasaran, lalu pilih satu untuk dijelaskan.",
+      "Jika hari ini ada satu suara yang tiba-tiba hilang dari dunia, suara apa itu dan siapa yang pertama menyadarinya?",
+      "Tulis satu masalah yang baru saja kamu selesaikan minggu ini, lalu ubah jadi cerita atau tips singkat."
+    ];
+
+    const SLICE_COLORS = [
+      "#d97f57", "#e8b474", "#7fa18b", "#6f8fa6",
+      "#c96d6d", "#a685a3", "#d49b6a", "#5f8c85"
+    ];
+
+    const IDEAS_KEY = "ruang_ide_menulis_v1";
+    const WHEELS_KEY = "ruang_ide_wheels_v1";
+
+    let wheels = loadWheels();
+    let activeWheelKey = "pemantik";
+    let currentAngle = 0;
+    let isSpinning = false;
+    let lastPicked = null;
+    let timerSeconds = 180;
+    let timerInterval = null;
+
+    const canvas = document.getElementById("wheelCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function loadWheels() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(WHEELS_KEY));
+        if (saved && saved.pemantik) return saved;
+      } catch {}
+      return JSON.parse(JSON.stringify(DEFAULT_WHEELS));
+    }
+
+    function saveWheels() {
+      localStorage.setItem(WHEELS_KEY, JSON.stringify(wheels));
+    }
+
+    function loadIdeas() {
+      try {
+        return JSON.parse(localStorage.getItem(IDEAS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveIdeas(ideas) {
+      localStorage.setItem(IDEAS_KEY, JSON.stringify(ideas));
+    }
+
+    function drawWheel() {
+      const options = wheels[activeWheelKey].options;
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const radius = cx - 8;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      if (options.length === 0) {
+        ctx.fillStyle = "#efe9dc";
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#6b6459";
+        ctx.font = "600 15px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Tambahkan minimal 1 opsi", cx, cy);
+        return;
+      }
+
+      const sliceAngle = (Math.PI * 2) / options.length;
+
+      options.forEach((label, i) => {
+        const start = currentAngle + i * sliceAngle;
+        const end = start + sliceAngle;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, start, end);
+        ctx.closePath();
+        ctx.fillStyle = SLICE_COLORS[i % SLICE_COLORS.length];
+        ctx.fill();
+        ctx.strokeStyle = "#fffdf9";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        // Text
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + sliceAngle / 2);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "600 13px Segoe UI, sans-serif";
+        const shortLabel = label.length > 20 ? label.slice(0, 18) + "…" : label;
+        ctx.fillText(shortLabel, radius - 14, 5);
+        ctx.restore();
+      });
+
+      // Center hub
+      ctx.beginPath();
+      ctx.arc(cx, cy, 20, 0, Math.PI * 2);
+      ctx.fillStyle = "#fffdf9";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#22201c";
+      ctx.stroke();
+    }
+
+    function spinWheel() {
+      const options = wheels[activeWheelKey].options;
+      if (isSpinning || options.length === 0) return;
+
+      isSpinning = true;
+      document.getElementById("spinBtn").disabled = true;
+      document.getElementById("addToDraftBtn").disabled = true;
+
+      const startAngle = currentAngle;
+      const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
+      const duration = 3200;
+      const startTime = performance.now();
+
+      function animate(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - t, 3);
+        currentAngle = startAngle + extraSpins * easeOut;
+        drawWheel();
+
+        if (t < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          currentAngle = currentAngle % (Math.PI * 2);
+          const sliceAngle = (Math.PI * 2) / options.length;
+          // Pointer is at -90 deg (top = 1.5 * PI)
+          const pointerAngle = (1.5 * Math.PI - currentAngle + Math.PI * 4) % (Math.PI * 2);
+          const index = Math.floor(pointerAngle / sliceAngle) % options.length;
+          lastPicked = {
+            category: wheels[activeWheelKey].label,
+            value: options[index]
+          };
+          document.getElementById("resultCategory").textContent = lastPicked.category;
+          document.getElementById("resultValue").textContent = lastPicked.value;
+          document.getElementById("spinBtn").disabled = false;
+          document.getElementById("addToDraftBtn").disabled = false;
+          isSpinning = false;
+        }
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    function renderOptionChips() {
+      const options = wheels[activeWheelKey].options;
+      const container = document.getElementById("optionChips");
+      container.innerHTML = options
+        .map(
+          (opt, idx) => `
+          <span class="chip">
+            <span>${escapeHtml(opt)}</span>
+            <button title="Hapus opsi" onclick="removeOption(${idx})">&times;</button>
+          </span>`
+        )
+        .join("");
+    }
+
+    window.removeOption = (idx) => {
+      wheels[activeWheelKey].options.splice(idx, 1);
+      saveWheels();
+      renderOptionChips();
+      drawWheel();
+    };
+
+    function addOption() {
+      const input = document.getElementById("newOptionInput");
+      const val = input.value.trim();
+      if (!val) return;
+      wheels[activeWheelKey].options.push(val);
+      saveWheels();
+      input.value = "";
+      renderOptionChips();
+      drawWheel();
+    }
+
+    function setWarmupPrompt() {
+      const pick = WARMUPS[Math.floor(Math.random() * WARMUPS.length)];
+      document.getElementById("warmupPrompt").textContent = pick;
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+    }
+
+    function renderIdeas() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const ideas = loadIdeas().filter((idea) => {
+        if (!query) return true;
+        return (
+          idea.title.toLowerCase().includes(query) ||
+          idea.body.toLowerCase().includes(query) ||
+          idea.modeLabel.toLowerCase().includes(query)
+        );
+      });
+
+      const list = document.getElementById("ideaList");
+      if (ideas.length === 0) {
+        list.innerHTML = `<div class="empty-state">Belum ada ide tersimpan. Putar roda di kiri lalu simpan yang paling menarik!</div>`;
+        return;
+      }
+
+      list.innerHTML = ideas
+        .map(
+          (idea) => `
+          <article class="idea-card">
+            <div class="idea-meta">
+              <span class="tag">${escapeHtml(idea.modeLabel)}</span>
+              <span>${idea.date}</span>
+            </div>
+            <div class="idea-title">${escapeHtml(idea.title)}</div>
+            <div class="idea-body">${escapeHtml(idea.body)}</div>
+            <div class="idea-actions">
+              <button class="btn btn-secondary btn-small" onclick="loadToDraft('${idea.id}')">Edit di Draf</button>
+              <button class="btn btn-secondary btn-small" onclick="deleteIdea('${idea.id}')">Hapus</button>
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.loadToDraft = (id) => {
+      const idea = loadIdeas().find((i) => i.id === id);
+      if (!idea) return;
+      document.getElementById("draftTitle").value = idea.title;
+      document.getElementById("draftBody").value = idea.body;
+      setStatus("Ide dimuat ke editor draf.");
+    };
+
+    window.deleteIdea = (id) => {
+      saveIdeas(loadIdeas().filter((i) => i.id !== id));
+      renderIdeas();
+    };
+
+    function setStatus(msg) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      setTimeout(() => {
+        if (el.textContent === msg) el.textContent = "";
+      }, 2800);
+    }
+
+    document.querySelectorAll("#wheelTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (isSpinning) return;
+        document.querySelectorAll("#wheelTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeWheelKey = btn.dataset.wheel;
+        renderOptionChips();
+        drawWheel();
+      });
+    });
+
+    document.getElementById("spinBtn").addEventListener("click", spinWheel);
+
+    document.getElementById("addToDraftBtn").addEventListener("click", () => {
+      if (!lastPicked) return;
+      const bodyInput = document.getElementById("draftBody");
+      const line = `- ${lastPicked.category}: ${lastPicked.value}`;
+      bodyInput.value = bodyInput.value.trim() ? `${bodyInput.value.trim()}\n${line}` : line;
+      setStatus("Hasil roda ditambahkan ke draf.");
+    });
+
+    document.getElementById("addOptionBtn").addEventListener("click", addOption);
+    document.getElementById("newOptionInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addOption();
+    });
+
+    document.getElementById("newPromptBtn").addEventListener("click", setWarmupPrompt);
+
+    document.getElementById("startTimerBtn").addEventListener("click", () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("startTimerBtn").textContent = "Lanjutkan";
+        return;
+      }
+      document.getElementById("startTimerBtn").textContent = "Jeda";
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds -= 1;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById("startTimerBtn").textContent = "Mulai 3 Menit";
+          setStatus("Waktu pemanasan selesai!");
+        }
+      }, 1000);
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 180;
+      updateTimerDisplay();
+      document.getElementById("startTimerBtn").textContent = "Mulai 3 Menit";
+    });
+
+    document.getElementById("saveIdeaBtn").addEventListener("click", () => {
+      const title = document.getElementById("draftTitle").value.trim() || `Ide ${wheels[activeWheelKey].label}`;
+      const body = document.getElementById("draftBody").value.trim();
+      if (!body) {
+        setStatus("Tulis dulu isi idenya sebelum disimpan.");
+        return;
+      }
+      const ideas = loadIdeas();
+      ideas.unshift({
+        id: String(Date.now()),
+        mode: activeWheelKey,
+        modeLabel: wheels[activeWheelKey].label,
+        title,
+        body,
+        date: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })
+      });
+      saveIdeas(ideas);
+      document.getElementById("draftTitle").value = "";
+      document.getElementById("draftBody").value = "";
+      renderIdeas();
+      setStatus("Ide berhasil disimpan!");
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderIdeas);
+
+    document.getElementById("exportMdBtn").addEventListener("click", () => {
+      const ideas = loadIdeas();
+      if (ideas.length === 0) {
+        setStatus("Belum ada ide untuk diekspor.");
+        return;
+      }
+      const md = ideas
+        .map((i) => `## ${i.title}\n- **Kategori:** ${i.modeLabel}\n- **Tanggal:** ${i.date}\n\n${i.body}\n`)
+        .join("\n---\n\n");
+      const blob = new Blob([`# Bank Ide Menulis\n\n${md}`], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "bank-ide-menulis.md";
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus("File bank-ide-menulis.md diunduh.");
+    });
+
+    renderOptionChips();
+    drawWheel();
+    setWarmupPrompt();
+    updateTimerDisplay();
+    renderIdeas();
+  </script>
+</body>
+</html>
