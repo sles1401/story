@@ -356,7 +356,8 @@
         <p class="subtitle">Pilih jenis roda sesuai tulisanmu, putar untuk dapat pemicu ide, lalu kembangkan di draf.</p>
       </div>
       <div class="tabs" id="wheelTabs" role="tablist">
-        <button class="tab-btn active" data-wheel="pemantik">Pemantik Cerita</button>
+        <button class="tab-btn active" data-wheel="pengalaman">Pengalaman Nyata</button>
+        <button class="tab-btn" data-wheel="pemantik">Pemantik Cerita</button>
         <button class="tab-btn" data-wheel="genre">Genre & Suasana</button>
         <button class="tab-btn" data-wheel="gaya">Sudut Pandang</button>
         <button class="tab-btn" data-wheel="artikel">Topik Artikel/Konten</button>
@@ -449,6 +450,19 @@
 
   <script>
     const DEFAULT_WHEELS = {
+      pengalaman: {
+        label: "Pengalaman Nyata",
+        options: [
+          "Momen canggung yang lucu sekarang",
+          "Percakapan yang masih teringat",
+          "Kesalahan kecil, pelajaran besar",
+          "Hari biasa yang terasa spesial",
+          "Saat rencana berantakan total",
+          "Hal kecil yang bikin kangen",
+          "Pertemuan tak terduga",
+          "Keputusan nekat yang tepat"
+        ]
+      },
       pemantik: {
         label: "Pemantik Cerita",
         options: [
@@ -509,11 +523,11 @@
     };
 
     const WARMUPS = [
-      "Mulai dengan kalimat: 'Seharusnya aku tidak membuka laci itu malam ini.'",
-      "Bayangkan dua orang yang saling canggung harus berbagi payung selama 10 menit. Apa yang mereka bicarakan?",
-      "Tulis 3 hal yang akhir-akhir ini sering membuatmu penasaran, lalu pilih satu untuk dijelaskan.",
-      "Jika hari ini ada satu suara yang tiba-tiba hilang dari dunia, suara apa itu dan siapa yang pertama menyadarinya?",
-      "Tulis satu masalah yang baru saja kamu selesaikan minggu ini, lalu ubah jadi cerita atau tips singkat."
+      "Ceritakan satu kejadian nyata minggu ini yang sempat bikin kamu mikir lama sebelum tidur.",
+      "Apa satu suara, aroma, atau tempat yang langsung mengingatkanmu pada suatu kenangan?",
+      "Tulis ulang satu percakapan nyata yang pernah kamu alami, dan apa yang sebenarnya kamu rasakan saat itu.",
+      "Ingat satu momen ketika rencanamu berantakan—bagaimana kamu mengatasinya dan apa yang kamu pelajari?",
+      "Tulis tentang satu hal kecil hari ini yang diam-diam bikin kamu tersenyum atau bersyukur."
     ];
 
     const SLICE_COLORS = [
@@ -525,7 +539,7 @@
     const WHEELS_KEY = "ruang_ide_wheels_v1";
 
     let wheels = loadWheels();
-    let activeWheelKey = "pemantik";
+    let activeWheelKey = "pengalaman";
     let currentAngle = 0;
     let isSpinning = false;
     let lastPicked = null;
@@ -536,11 +550,14 @@
     const ctx = canvas.getContext("2d");
 
     function loadWheels() {
+      const defaults = JSON.parse(JSON.stringify(DEFAULT_WHEELS));
       try {
         const saved = JSON.parse(localStorage.getItem(WHEELS_KEY));
-        if (saved && saved.pemantik) return saved;
+        if (saved && typeof saved === "object") {
+          return { ...defaults, ...saved };
+        }
       } catch {}
-      return JSON.parse(JSON.stringify(DEFAULT_WHEELS));
+      return defaults;
     }
 
     function saveWheels() {
