@@ -498,7 +498,8 @@
       <nav class="nav-tabs" aria-label="Navigasi utama">
         <button class="nav-btn active" data-view="wheelView">1. Roda Ide</button>
         <button class="nav-btn" data-view="studioView">2. Studio Cerita</button>
-        <button class="nav-btn" data-view="bankView">3. Bank Ide</button>
+        <button class="nav-btn" data-view="bookView">3. Buku Refleksi</button>
+        <button class="nav-btn" data-view="bankView">4. Bank Ide</button>
       </nav>
     </header>
 
@@ -659,7 +660,61 @@
       </div>
     </section>
 
-    <!-- VIEW 3: BANK IDE -->
+    <!-- VIEW 3: BUKU REFLEKSI HIDUP -->
+    <section id="bookView" class="view">
+      <div class="card" style="margin-bottom: 22px; padding: 16px 20px;">
+        <div class="row" style="justify-content: space-between; margin-bottom: 0;">
+          <div class="row" style="margin-bottom: 0; flex: 1;">
+            <select id="chapterSelect" aria-label="Pilih bab buku refleksi"></select>
+            <button class="btn btn-secondary btn-small" id="newChapterBtn">+ Bab Baru</button>
+            <button class="btn btn-secondary btn-small" id="exportBookBtn">Ekspor Semua Bab (.md)</button>
+            <button class="btn btn-secondary btn-small" id="deleteChapterBtn">Hapus Bab</button>
+          </div>
+          <span class="status-msg" id="bookStatus"></span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>Susun Bab Refleksi Hidup</h2>
+          <p class="card-desc">Tidak perlu teknis atau menggurui. Cukup tuangkan kepingan memori, kerentanan, dan pelajaran jujur dari perjalananmu.</p>
+
+          <label class="field-label" for="chapTitle">Judul Bab</label>
+          <input type="text" id="chapTitle" placeholder="Misal: Saat Semua Rencana Tidak Berjalan Sesuai Harapan" />
+
+          <label class="field-label" for="chapMemory">1. Kepingan Memori / Kejadian Nyata</label>
+          <textarea id="chapMemory" style="min-height: 76px;" placeholder="Ceritakan momen nyatanya—apa yang terjadi saat itu?"></textarea>
+
+          <label class="field-label" for="chapStruggle">2. Bagian yang Terasa Berat / Kerentanan</label>
+          <textarea id="chapStruggle" style="min-height: 76px;" placeholder="Apa yang bikin sulit, bingung, atau terasa berat di fase itu?"></textarea>
+
+          <label class="field-label" for="chapLesson">3. Refleksi / Pelajaran untuk Diri Sendiri</label>
+          <textarea id="chapLesson" style="min-height: 76px;" placeholder="Apa yang akhirnya kamu pahami atau pelajari dari pengalaman itu?"></textarea>
+
+          <label class="field-label" for="chapDraft">4. Draf Isi Bab (Suaramu Sendiri)</label>
+          <textarea id="chapDraft" style="min-height: 170px;" placeholder="Tulis bebas dengan bahasamu sendiri, tidak perlu sempurna dulu..."></textarea>
+        </div>
+
+        <div class="card card-soft">
+          <h2>Pendamping Refleksi &amp; Kejelasan</h2>
+          <p class="card-desc">Bantu merapikan kalimat yang masih terasa berbelit agar tetap jelas, sambil menjaga suara aslimu.</p>
+
+          <div class="row">
+            <button class="btn btn-primary btn-small" onclick="askBookAssistant('clarify')">Rapikan Kejelasan (Tetap Suaraku)</button>
+            <button class="btn btn-secondary btn-small" onclick="askBookAssistant('memory')">Pancing Kepingan Memori</button>
+          </div>
+
+          <label class="field-label" for="bookAiOutput">Hasil Saran / Prompt Siap Pakai</label>
+          <div id="bookAiOutput" class="ai-output">Tulis dulu catatan atau draf acak di sebelah kiri—tidak apa-apa kalau masih berantakan. Klik "Rapikan Kejelasan" jika ingin dibantu menyusun kalimatnya agar lebih mudah dipahami pembaca, atau "Pancing Kepingan Memori" jika masih bingung mau cerita apa.</div>
+
+          <div class="row" style="margin-top: 10px; margin-bottom: 0;">
+            <button class="btn btn-secondary btn-small" id="copyBookAiBtn">Salin Teks</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: BANK IDE -->
     <section id="bankView" class="view">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
@@ -766,6 +821,7 @@
     const IDEAS_KEY = "ruang_ide_menulis_v1";
     const WHEELS_KEY = "ruang_ide_wheels_v1";
     const PROJECTS_KEY = "ruang_ide_projects_v1";
+    const CHAPTERS_KEY = "ruang_ide_book_chapters_v1";
     const GEMINI_KEY_STORAGE = "ruang_ide_gemini_key";
 
     let wheels = loadWheels();
@@ -1312,6 +1368,177 @@
       setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2800);
     }
 
+    /* MODUL BUKU REFLEKSI HIDUP */
+    function createDefaultChapters() {
+      return [
+        {
+          id: "chap_1",
+          title: "Bab 1: Fase yang Tidak Mudah",
+          memory: "",
+          struggle: "",
+          lesson: "",
+          draft: ""
+        },
+        {
+          id: "chap_2",
+          title: "Bab 2: Hal Kecil yang Membantuku Bertahan",
+          memory: "",
+          struggle: "",
+          lesson: "",
+          draft: ""
+        }
+      ];
+    }
+
+    function loadChapters() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CHAPTERS_KEY));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch {}
+      return createDefaultChapters();
+    }
+
+    let chapters = loadChapters();
+    let activeChapterId = chapters[0].id;
+
+    function saveChapters() {
+      localStorage.setItem(CHAPTERS_KEY, JSON.stringify(chapters));
+    }
+
+    function getActiveChapter() {
+      return chapters.find((c) => c.id === activeChapterId) || chapters[0];
+    }
+
+    function setBookStatus(msg) {
+      const el = document.getElementById("bookStatus");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2800);
+    }
+
+    const BOOK_FIELDS = [
+      ["chapTitle", "title"],
+      ["chapMemory", "memory"],
+      ["chapStruggle", "struggle"],
+      ["chapLesson", "lesson"],
+      ["chapDraft", "draft"]
+    ];
+
+    function renderChapterSelect() {
+      const select = document.getElementById("chapterSelect");
+      select.innerHTML = chapters
+        .map((c) => `<option value="${c.id}" ${c.id === activeChapterId ? "selected" : ""}>${escapeHtml(c.title || "Bab Tanpa Judul")}</option>`)
+        .join("");
+    }
+
+    function loadActiveChapterToForm() {
+      const c = getActiveChapter();
+      if (!c) return;
+      BOOK_FIELDS.forEach(([elId, key]) => {
+        document.getElementById(elId).value = c[key] || "";
+      });
+    }
+
+    BOOK_FIELDS.forEach(([elId, key]) => {
+      document.getElementById(elId).addEventListener("input", (e) => {
+        const c = getActiveChapter();
+        if (!c) return;
+        c[key] = e.target.value;
+        saveChapters();
+        if (key === "title") renderChapterSelect();
+      });
+    });
+
+    document.getElementById("chapterSelect").addEventListener("change", (e) => {
+      activeChapterId = e.target.value;
+      loadActiveChapterToForm();
+    });
+
+    document.getElementById("newChapterBtn").addEventListener("click", () => {
+      const c = {
+        id: "chap_" + Date.now(),
+        title: `Bab ${chapters.length + 1}: Refleksi Baru`,
+        memory: "",
+        struggle: "",
+        lesson: "",
+        draft: ""
+      };
+      chapters.push(c);
+      activeChapterId = c.id;
+      saveChapters();
+      renderChapterSelect();
+      loadActiveChapterToForm();
+      setBookStatus("Bab baru ditambahkan.");
+    });
+
+    document.getElementById("deleteChapterBtn").addEventListener("click", () => {
+      if (chapters.length <= 1) {
+        setBookStatus("Sisakan minimal 1 bab.");
+        return;
+      }
+      chapters = chapters.filter((c) => c.id !== activeChapterId);
+      activeChapterId = chapters[0].id;
+      saveChapters();
+      renderChapterSelect();
+      loadActiveChapterToForm();
+      setBookStatus("Bab dihapus.");
+    });
+
+    document.getElementById("exportBookBtn").addEventListener("click", () => {
+      const md = chapters
+        .map((c, idx) => [
+          `## ${c.title || `Bab ${idx + 1}`}`,
+          `\n**Kepingan Memori:** ${c.memory || "-"}`,
+          `\n**Bagian yang Berat:** ${c.struggle || "-"}`,
+          `\n**Refleksi / Pelajaran:** ${c.lesson || "-"}`,
+          `\n### Draf\n${c.draft || "-"}`
+        ].join("\n"))
+        .join("\n\n---\n\n");
+      downloadText("buku-refleksi-hidup.md", `# Buku Refleksi Perjalanan Hidup\n\n${md}`);
+      setBookStatus("Semua bab diekspor ke Markdown.");
+    });
+
+    window.askBookAssistant = async (mode) => {
+      const c = getActiveChapter();
+      const output = document.getElementById("bookAiOutput");
+      const summary = `Judul Bab: ${c.title || "-"}\nMemori: ${c.memory || "-"}\nBagian Berat: ${c.struggle || "-"}\nRefleksi: ${c.lesson || "-"}\nDraf Penulis: ${c.draft || "-"}`;
+
+      const task = mode === "clarify"
+        ? "Tolong bantu rapikan struktur dan kejelasan kalimat dari catatan/draf penulis di atas agar mudah dipahami pembaca, TETAPI pertahankan suara asli, kerentanan, dan kejujuran penulis. Jangan dibuat menggurui atau terlalu puitis berlebihan."
+        : "Berikan 3 pertanyaan refleksi lembut untuk membantu penulis menggali kepingan memori atau pelajaran jujur untuk bab ini. JANGAN menulis isi babnya.";
+
+      const promptText = `Kamu adalah editor pendamping untuk buku refleksi perjalanan hidup berbahasa Indonesia.\n\nCatatan bab:\n${summary}\n\nTugas:\n${task}`;
+      const apiKey = document.getElementById("geminiKeyInput").value.trim();
+
+      if (!apiKey) {
+        output.textContent = `[Mode Prompt Siap Salin — tanpa API Key]\n\nSalin teks di bawah ini ke chat AI:\n\n---\n${promptText}`;
+        return;
+      }
+
+      output.textContent = "Sedang memproses saran...";
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        output.textContent = reply || `Gagal mendapat respons AI: ${data?.error?.message || "Periksa API key kamu."}`;
+      } catch (err) {
+        output.textContent = `Terjadi kendala koneksi: ${err.message}`;
+      }
+    };
+
+    document.getElementById("copyBookAiBtn").addEventListener("click", async () => {
+      const text = document.getElementById("bookAiOutput").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        setBookStatus("Teks disalin!");
+      } catch {
+        setBookStatus("Gagal menyalin otomatis, blok teks lalu Ctrl+C.");
+      }
+    });
+
     renderOptionChips();
     drawWheel();
     setWarmupPrompt();
@@ -1319,6 +1546,8 @@
     renderIdeas();
     renderProjectSelect();
     loadActiveProjectToForm();
+    renderChapterSelect();
+    loadActiveChapterToForm();
   </script>
 </body>
 </html>
