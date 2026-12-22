@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Ide — Roda Ide Menulis</title>
+  <title>Ruang Ide — Roda Ide & Studio Cerita</title>
   <style>
     :root {
       --bg: #f6f3ec;
@@ -30,9 +30,9 @@
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
-      padding: 28px 20px 56px;
+      padding: 26px 20px 56px;
     }
 
     header {
@@ -40,10 +40,10 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 24px;
+      gap: 14px;
+      margin-bottom: 22px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
+      padding-bottom: 16px;
     }
 
     h1 {
@@ -55,41 +55,69 @@
     .subtitle {
       margin: 4px 0 0;
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
 
     .tabs {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 999px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: all 0.15s ease;
     }
 
     .tab-btn.active {
-      background: var(--accent);
+      background: var(--text);
       color: #fff;
-      border-color: var(--accent);
+      border-color: var(--text);
     }
 
     .grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-columns: 1.12fr 0.88fr;
       gap: 20px;
       align-items: start;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 880px) {
       .grid { grid-template-columns: 1fr; }
     }
 
@@ -106,8 +134,13 @@
       font-size: 1.15rem;
     }
 
+    .card h3 {
+      margin: 14px 0 6px;
+      font-size: 1rem;
+    }
+
     .card-desc {
-      margin: 0 0 16px;
+      margin: 0 0 14px;
       color: var(--text-muted);
       font-size: 0.9rem;
     }
@@ -117,31 +150,41 @@
       gap: 10px;
       flex-wrap: wrap;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    input[type="text"], textarea {
+    input[type="text"], input[type="password"], select, textarea {
       width: 100%;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       background: #fff;
       color: var(--text);
     }
 
+    select { width: auto; min-width: 210px; }
+
     textarea {
-      min-height: 110px;
+      min-height: 96px;
       resize: vertical;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 10px 0 4px;
     }
 
     .btn {
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 10px 15px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       cursor: pointer;
       transition: background 0.15s ease, transform 0.05s ease;
     }
@@ -163,24 +206,23 @@
     }
 
     .btn-small {
-      padding: 6px 10px;
+      padding: 6px 11px;
       font-size: 0.82rem;
       border-radius: 8px;
     }
 
-    /* Roda Ide */
     .wheel-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      margin: 10px 0 14px;
+      margin: 8px 0 14px;
     }
 
     .wheel-wrapper {
       position: relative;
-      width: 310px;
-      height: 310px;
+      width: 300px;
+      height: 300px;
       max-width: 100%;
     }
 
@@ -195,7 +237,6 @@
       border-right: 14px solid transparent;
       border-top: 24px solid var(--text);
       z-index: 2;
-      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
     }
 
     canvas#wheelCanvas {
@@ -206,16 +247,17 @@
       box-shadow: 0 8px 24px rgba(34, 32, 28, 0.12);
     }
 
-    .wheel-result {
+    .wheel-result, .box-muted {
       width: 100%;
       background: var(--surface-muted);
       border: 1px dashed var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
-      text-align: center;
+      padding: 13px 15px;
     }
 
-    .wheel-result-label {
+    .wheel-result { text-align: center; }
+
+    .spark-label {
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -224,16 +266,10 @@
     }
 
     .wheel-result-value {
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 700;
       margin-top: 4px;
       color: var(--accent);
-    }
-
-    .custom-editor {
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
     }
 
     .chip-list {
@@ -261,7 +297,6 @@
       color: var(--text-muted);
       font-weight: 700;
       padding: 0;
-      line-height: 1;
     }
 
     .prompt-pill {
@@ -287,7 +322,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-height: 640px;
+      max-height: 540px;
       overflow-y: auto;
     }
 
@@ -316,21 +351,17 @@
       color: var(--text);
     }
 
-    .idea-title {
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
+    .idea-title { font-weight: 700; margin-bottom: 4px; }
+    .idea-body { font-size: 0.9rem; color: var(--text-muted); white-space: pre-wrap; }
 
-    .idea-body {
-      font-size: 0.9rem;
-      color: var(--text-muted);
+    .ai-output {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.92rem;
       white-space: pre-wrap;
-    }
-
-    .idea-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
+      min-height: 120px;
     }
 
     .status-msg {
@@ -342,7 +373,7 @@
 
     .empty-state {
       text-align: center;
-      padding: 28px 12px;
+      padding: 26px 12px;
       color: var(--text-muted);
       font-size: 0.92rem;
     }
@@ -352,25 +383,31 @@
   <div class="container">
     <header>
       <div>
-        <h1>Roda Ide Menulis</h1>
-        <p class="subtitle">Pilih jenis roda sesuai tulisanmu, putar untuk dapat pemicu ide, lalu kembangkan di draf.</p>
+        <h1>Ruang Ide Menulis</h1>
+        <p class="subtitle">Temukan ide lewat roda, kembangkan karakter &amp; alur sendiri, lalu minta AI jadi rekan diskusi saat macet.</p>
       </div>
+      <nav class="nav-tabs" aria-label="Navigasi utama">
+        <button class="nav-btn active" data-view="wheelView">1. Roda Ide</button>
+        <button class="nav-btn" data-view="studioView">2. Studio Cerita</button>
+        <button class="nav-btn" data-view="bankView">3. Bank Ide</button>
+      </nav>
+    </header>
+
+    <!-- VIEW 1: RODA IDE -->
+    <section id="wheelView" class="view active">
       <div class="tabs" id="wheelTabs" role="tablist">
         <button class="tab-btn active" data-wheel="pengalaman">Pengalaman Nyata</button>
         <button class="tab-btn" data-wheel="pemantik">Pemantik Cerita</button>
-        <button class="tab-btn" data-wheel="genre">Genre & Suasana</button>
+        <button class="tab-btn" data-wheel="genre">Genre &amp; Suasana</button>
         <button class="tab-btn" data-wheel="gaya">Sudut Pandang</button>
         <button class="tab-btn" data-wheel="artikel">Topik Artikel/Konten</button>
         <button class="tab-btn" data-wheel="kustom">Opsi Sendiri</button>
       </div>
-    </header>
 
-    <div class="grid">
-      <!-- Kolom Kiri: Roda Ide & Draf Cepat -->
-      <div style="display: flex; flex-direction: column; gap: 20px;">
-        <section class="card">
-          <h2>1. Putar Roda Ide</h2>
-          <p class="card-desc">Ganti tab di atas untuk memilih opsi roda yang berbeda, atau edit daftar pilihannya langsung di bawah.</p>
+      <div class="grid">
+        <div class="card">
+          <h2>Putar Roda Ide</h2>
+          <p class="card-desc">Putar roda untuk mencari pemicu ide, lalu kirim langsung ke Studio Cerita untuk dikembangkan.</p>
 
           <div class="wheel-stage">
             <div class="wheel-wrapper">
@@ -380,30 +417,31 @@
 
             <div class="row" style="justify-content: center; margin-bottom: 0;">
               <button class="btn btn-primary" id="spinBtn">Putar Roda</button>
+              <button class="btn btn-secondary" id="sendToStudioBtn" disabled>Kembangkan di Studio &rarr;</button>
               <button class="btn btn-secondary" id="addToDraftBtn" disabled>Masukkan ke Draf</button>
             </div>
 
             <div class="wheel-result">
-              <div class="wheel-result-label" id="resultCategory">Hasil Putaran</div>
+              <div class="spark-label" id="resultCategory">Hasil Putaran</div>
               <div class="wheel-result-value" id="resultValue">Klik "Putar Roda" untuk mulai</div>
             </div>
           </div>
 
-          <div class="custom-editor">
+          <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
             <div class="row" style="margin-bottom: 6px;">
               <input type="text" id="newOptionInput" placeholder="Tambah opsi baru ke roda ini..." style="flex: 1;" />
               <button class="btn btn-secondary btn-small" id="addOptionBtn">+ Tambah</button>
             </div>
             <div class="chip-list" id="optionChips"></div>
           </div>
-        </section>
+        </div>
 
-        <section class="card">
+        <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-            <h2 style="margin:0;">2. Draf Cepat & Pemanasan</h2>
+            <h2 style="margin:0;">Pemanasan 3 Menit &amp; Catatan Cepat</h2>
             <span class="timer-badge" id="timerDisplay">03:00</span>
           </div>
-          <p class="card-desc">Gabungkan beberapa hasil putaran roda di sini, lalu tulis bebas selama 3 menit tanpa mengedit.</p>
+          <p class="card-desc">Tulis bebas tanpa mengedit sampai waktu habis untuk memancing ingatan atau ide mentah.</p>
 
           <div class="prompt-pill" id="warmupPrompt"></div>
 
@@ -413,39 +451,123 @@
             <button class="btn btn-secondary btn-small" id="resetTimerBtn">Reset</button>
           </div>
 
-          <div class="spark-box" style="padding: 12px; margin-bottom: 12px;">
-            <div class="spark-label" style="margin-bottom: 8px;">Panduan 3 Pertanyaan (Opsional)</div>
-            <input type="text" id="guidePremise" placeholder="1. Intinya apa? (Siapa ingin apa, tapi terhalang apa...)" style="margin-bottom: 8px;" />
-            <input type="text" id="guideConflict" placeholder="2. Kenapa menarik / tegang? (Konflik atau kejutan utama)" style="margin-bottom: 8px;" />
-            <input type="text" id="guideEnding" placeholder="3. Akhir / pesan utama? (Pembaca pulang bawa apa?)" style="margin-bottom: 8px;" />
-            <button class="btn btn-secondary btn-small" id="mergeGuideBtn">Gabungkan ke Draf</button>
-          </div>
-
           <input type="text" id="draftTitle" placeholder="Judul sementara atau premis..." style="margin-bottom:10px;" />
-          <textarea id="draftBody" placeholder="Hasil putaran roda atau catatan ide mentahmu akan muncul di sini..."></textarea>
+          <textarea id="draftBody" placeholder="Catatan ide mentahmu..."></textarea>
 
           <div class="row" style="margin-top:12px; margin-bottom:4px; justify-content:space-between;">
             <button class="btn btn-primary" id="saveIdeaBtn">Simpan ke Bank Ide</button>
             <span class="status-msg" id="statusMsg"></span>
           </div>
-        </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: STUDIO CERITA -->
+    <section id="studioView" class="view">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="row" style="justify-content: space-between; margin-bottom: 0;">
+          <div class="row" style="margin-bottom: 0; flex: 1;">
+            <select id="projectSelect" aria-label="Pilih proyek cerita"></select>
+            <button class="btn btn-secondary btn-small" id="newProjectBtn">+ Cerita Baru</button>
+            <button class="btn btn-secondary btn-small" id="exportProjectBtn">Ekspor Cerita (.md)</button>
+            <button class="btn btn-secondary btn-small" id="deleteProjectBtn">Hapus</button>
+          </div>
+          <span class="status-msg" id="studioStatus"></span>
+        </div>
       </div>
 
-      <!-- Kolom Kanan: Bank Ide -->
-      <section class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-          <h2 style="margin:0;">3. Bank Ide Tersimpan</h2>
-          <button class="btn btn-secondary btn-small" id="exportMdBtn">Ekspor .md</button>
+      <div class="grid">
+        <!-- Kolom Kiri: Struktur Cerita -->
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+          <div class="card">
+            <h2>A. Inti Ide &amp; Karakter</h2>
+            <p class="card-desc">Isi dengan suaramu sendiri. Data cerita tersimpan otomatis di browser setiap kali kamu mengetik.</p>
+
+            <label class="field-label" for="storyTitle">Judul / Tema Cerita</label>
+            <input type="text" id="storyTitle" placeholder="Misal: Obrolan di Warung Kopi Tengah Malam" />
+
+            <label class="field-label" for="storyPremise">Ide Awal / Premis (1–2 kalimat)</label>
+            <textarea id="storyPremise" style="min-height: 70px;" placeholder="Cerita tentang apa ini, dan pengalaman apa yang ingin kamu bagikan?"></textarea>
+
+            <h3>Karakter Utama (3 Hal Penting)</h3>
+            <label class="field-label" for="charName">Siapa tokohnya?</label>
+            <input type="text" id="charName" placeholder="Misal: Aku sendiri / Raka, pekerja lepas yang lagi capek" />
+
+            <label class="field-label" for="charWant">Apa yang dia inginkan?</label>
+            <input type="text" id="charWant" placeholder="Misal: Cuma pengin pulang dan tenang tanpa ditanya soal masa depan" />
+
+            <label class="field-label" for="charFlaw">Kelemahan / ketakutan terbesarnya?</label>
+            <input type="text" id="charFlaw" placeholder="Misal: Susah bilang tidak dan terlalu memikirkan omongan orang" />
+
+            <label class="field-label" for="charHabit">Kebiasaan khas (detail kecil yang bikin hidup)</label>
+            <input type="text" id="charHabit" placeholder="Misal: Selalu mengaduk es kopi sampai esnya habis sebelum minum" />
+          </div>
+
+          <div class="card">
+            <h2>B. Alur 4 Titik &amp; Draf Tulisanmu</h2>
+            <p class="card-desc">Susun kerangka alur singkat sebelum mulai menulis paragrafnya.</p>
+
+            <label class="field-label" for="plotStart">1. Awal (Situasi normal sebelum masalah muncul)</label>
+            <input type="text" id="plotStart" placeholder="Kondisi keseharian sebelum kejadian..." />
+
+            <label class="field-label" for="plotTrigger">2. Pemicu (Kejadian yang mengubah suasana)</label>
+            <input type="text" id="plotTrigger" placeholder="Satu kejadian atau percakapan yang memicu konflik..." />
+
+            <label class="field-label" for="plotChoice">3. Titik Berat / Pilihan Sulit</label>
+            <input type="text" id="plotChoice" placeholder="Momen paling menentukan saat tokoh harus memilih..." />
+
+            <label class="field-label" for="plotEnd">4. Akhir (Perubahan atau pelajaran yang dibawa pulang)</label>
+            <input type="text" id="plotEnd" placeholder="Apa yang berubah di akhir cerita?" />
+
+            <label class="field-label" for="storyDraft">C. Draf Cerita (Suaramu Sendiri)</label>
+            <textarea id="storyDraft" style="min-height: 170px;" placeholder="Mulai tulis ceritamu di sini dengan gaya bahasamu sendiri..."></textarea>
+          </div>
         </div>
-        <p class="card-desc">Semua ide tersimpan otomatis di browser dan bisa diekspor ke file Markdown.</p>
+
+        <!-- Kolom Kanan: Rekan Diskusi AI (Bukan Full-AI) -->
+        <div class="card">
+          <h2>Rekan Diskusi AI (Bukan Full-AI)</h2>
+          <p class="card-desc">AI hanya memberi <strong>pertanyaan pemancing &amp; 3 opsi arah singkat</strong> berdasarkan catatanmu—bukan menulis seluruh cerita menggantikanmu.</p>
+
+          <div class="box-muted" style="margin-bottom: 14px;">
+            <div class="spark-label" style="margin-bottom: 6px;">Pengaturan Asisten</div>
+            <label class="field-label" for="geminiKeyInput" style="margin-top: 4px;">Gemini API Key (Opsional — kosongkan jika ingin mode salin prompt)</label>
+            <input type="password" id="geminiKeyInput" placeholder="AIza... (disimpan lokal di browser saja)" />
+          </div>
+
+          <div class="row">
+            <button class="btn btn-primary btn-small" onclick="askAssistant('character')">Pertajam Karakter</button>
+            <button class="btn btn-primary btn-small" onclick="askAssistant('plot')">Cari 3 Opsi Alur</button>
+            <button class="btn btn-secondary btn-small" onclick="askAssistant('bridge')">Jembatani ke Akhir</button>
+            <button class="btn btn-secondary btn-small" onclick="askAssistant('unstuck')">Pancing Saat Macet</button>
+          </div>
+
+          <label class="field-label" for="aiOutputBox">Saran Pemancing / Prompt Siap Pakai</label>
+          <div id="aiOutputBox" class="ai-output">Klik salah satu tombol di atas saat kamu bingung melanjutkan karakter atau alur. Jika tanpa API key, sistem akan membuatkan prompt terstruktur yang bisa langsung kamu salin ke chat AI favoritmu.</div>
+
+          <div class="row" style="margin-top: 10px; margin-bottom: 0;">
+            <button class="btn btn-secondary btn-small" id="copyAiBtn">Salin Teks</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: BANK IDE -->
+    <section id="bankView" class="view">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+          <h2 style="margin:0;">Bank Ide Tersimpan</h2>
+          <button class="btn btn-secondary btn-small" id="exportMdBtn">Ekspor Semua (.md)</button>
+        </div>
+        <p class="card-desc">Kumpulan ide cepat dari Roda Ide. Kamu bisa kirim ide mana pun ke Studio Cerita untuk dikembangkan.</p>
 
         <div class="row">
           <input type="text" id="searchInput" placeholder="Cari ide atau kategori..." />
         </div>
 
         <div class="idea-list" id="ideaList"></div>
-      </section>
-    </div>
+      </div>
+    </section>
   </div>
 
   <script>
@@ -479,13 +601,12 @@
       genre: {
         label: "Genre & Suasana",
         options: [
-          "Misteri Harian",
-          "Drama Hangat",
-          "Sci-Fi Ringan",
           "Slice of Life",
+          "Drama Hangat",
+          "Refleksi Diri",
           "Komedi Situasi",
+          "Misteri Harian",
           "Realisme Magis",
-          "Thriller Psikologis",
           "Petualangan Singkat"
         ]
       },
@@ -537,6 +658,8 @@
 
     const IDEAS_KEY = "ruang_ide_menulis_v1";
     const WHEELS_KEY = "ruang_ide_wheels_v1";
+    const PROJECTS_KEY = "ruang_ide_projects_v1";
+    const GEMINI_KEY_STORAGE = "ruang_ide_gemini_key";
 
     let wheels = loadWheels();
     let activeWheelKey = "pengalaman";
@@ -546,6 +669,9 @@
     let timerSeconds = 180;
     let timerInterval = null;
 
+    let projects = loadProjects();
+    let activeProjectId = projects[0].id;
+
     const canvas = document.getElementById("wheelCanvas");
     const ctx = canvas.getContext("2d");
 
@@ -553,9 +679,7 @@
       const defaults = JSON.parse(JSON.stringify(DEFAULT_WHEELS));
       try {
         const saved = JSON.parse(localStorage.getItem(WHEELS_KEY));
-        if (saved && typeof saved === "object") {
-          return { ...defaults, ...saved };
-        }
+        if (saved && typeof saved === "object") return { ...defaults, ...saved };
       } catch {}
       return defaults;
     }
@@ -576,6 +700,51 @@
       localStorage.setItem(IDEAS_KEY, JSON.stringify(ideas));
     }
 
+    function createEmptyProject(title = "Cerita Pertamaku", premise = "") {
+      return {
+        id: "proj_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+        title,
+        premise,
+        charName: "",
+        charWant: "",
+        charFlaw: "",
+        charHabit: "",
+        plotStart: "",
+        plotTrigger: "",
+        plotChoice: "",
+        plotEnd: "",
+        draft: "",
+        updatedAt: new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" })
+      };
+    }
+
+    function loadProjects() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(PROJECTS_KEY));
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch {}
+      return [createEmptyProject()];
+    }
+
+    function saveProjects() {
+      localStorage.setItem(PROJECTS_KEY, JSON.stringify(projects));
+    }
+
+    /* NAVIGASI VIEW */
+    function switchView(viewId) {
+      document.querySelectorAll(".nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.view === viewId);
+      });
+      document.querySelectorAll(".view").forEach((v) => {
+        v.classList.toggle("active", v.id === viewId);
+      });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    /* RODA IDE */
     function drawWheel() {
       const options = wheels[activeWheelKey].options;
       const cx = canvas.width / 2;
@@ -597,7 +766,6 @@
       }
 
       const sliceAngle = (Math.PI * 2) / options.length;
-
       options.forEach((label, i) => {
         const start = currentAngle + i * sliceAngle;
         const end = start + sliceAngle;
@@ -612,7 +780,6 @@
         ctx.lineWidth = 2.5;
         ctx.stroke();
 
-        // Text
         ctx.save();
         ctx.translate(cx, cy);
         ctx.rotate(start + sliceAngle / 2);
@@ -624,7 +791,6 @@
         ctx.restore();
       });
 
-      // Center hub
       ctx.beginPath();
       ctx.arc(cx, cy, 20, 0, Math.PI * 2);
       ctx.fillStyle = "#fffdf9";
@@ -641,15 +807,15 @@
       isSpinning = true;
       document.getElementById("spinBtn").disabled = true;
       document.getElementById("addToDraftBtn").disabled = true;
+      document.getElementById("sendToStudioBtn").disabled = true;
 
       const startAngle = currentAngle;
       const extraSpins = (5 + Math.random() * 4) * Math.PI * 2;
-      const duration = 3200;
+      const duration = 3000;
       const startTime = performance.now();
 
       function animate(now) {
-        const elapsed = now - startTime;
-        const t = Math.min(elapsed / duration, 1);
+        const t = Math.min((now - startTime) / duration, 1);
         const easeOut = 1 - Math.pow(1 - t, 3);
         currentAngle = startAngle + extraSpins * easeOut;
         drawWheel();
@@ -659,28 +825,23 @@
         } else {
           currentAngle = currentAngle % (Math.PI * 2);
           const sliceAngle = (Math.PI * 2) / options.length;
-          // Pointer is at -90 deg (top = 1.5 * PI)
           const pointerAngle = (1.5 * Math.PI - currentAngle + Math.PI * 4) % (Math.PI * 2);
           const index = Math.floor(pointerAngle / sliceAngle) % options.length;
-          lastPicked = {
-            category: wheels[activeWheelKey].label,
-            value: options[index]
-          };
+          lastPicked = { category: wheels[activeWheelKey].label, value: options[index] };
           document.getElementById("resultCategory").textContent = lastPicked.category;
           document.getElementById("resultValue").textContent = lastPicked.value;
           document.getElementById("spinBtn").disabled = false;
           document.getElementById("addToDraftBtn").disabled = false;
+          document.getElementById("sendToStudioBtn").disabled = false;
           isSpinning = false;
         }
       }
-
       requestAnimationFrame(animate);
     }
 
     function renderOptionChips() {
       const options = wheels[activeWheelKey].options;
-      const container = document.getElementById("optionChips");
-      container.innerHTML = options
+      document.getElementById("optionChips").innerHTML = options
         .map(
           (opt, idx) => `
           <span class="chip">
@@ -709,82 +870,6 @@
       drawWheel();
     }
 
-    function setWarmupPrompt() {
-      const pick = WARMUPS[Math.floor(Math.random() * WARMUPS.length)];
-      document.getElementById("warmupPrompt").textContent = pick;
-    }
-
-    function updateTimerDisplay() {
-      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-      const secs = String(timerSeconds % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
-    }
-
-    function renderIdeas() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const ideas = loadIdeas().filter((idea) => {
-        if (!query) return true;
-        return (
-          idea.title.toLowerCase().includes(query) ||
-          idea.body.toLowerCase().includes(query) ||
-          idea.modeLabel.toLowerCase().includes(query)
-        );
-      });
-
-      const list = document.getElementById("ideaList");
-      if (ideas.length === 0) {
-        list.innerHTML = `<div class="empty-state">Belum ada ide tersimpan. Putar roda di kiri lalu simpan yang paling menarik!</div>`;
-        return;
-      }
-
-      list.innerHTML = ideas
-        .map(
-          (idea) => `
-          <article class="idea-card">
-            <div class="idea-meta">
-              <span class="tag">${escapeHtml(idea.modeLabel)}</span>
-              <span>${idea.date}</span>
-            </div>
-            <div class="idea-title">${escapeHtml(idea.title)}</div>
-            <div class="idea-body">${escapeHtml(idea.body)}</div>
-            <div class="idea-actions">
-              <button class="btn btn-secondary btn-small" onclick="loadToDraft('${idea.id}')">Edit di Draf</button>
-              <button class="btn btn-secondary btn-small" onclick="deleteIdea('${idea.id}')">Hapus</button>
-            </div>
-          </article>`
-        )
-        .join("");
-    }
-
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    window.loadToDraft = (id) => {
-      const idea = loadIdeas().find((i) => i.id === id);
-      if (!idea) return;
-      document.getElementById("draftTitle").value = idea.title;
-      document.getElementById("draftBody").value = idea.body;
-      setStatus("Ide dimuat ke editor draf.");
-    };
-
-    window.deleteIdea = (id) => {
-      saveIdeas(loadIdeas().filter((i) => i.id !== id));
-      renderIdeas();
-    };
-
-    function setStatus(msg) {
-      const el = document.getElementById("statusMsg");
-      el.textContent = msg;
-      setTimeout(() => {
-        if (el.textContent === msg) el.textContent = "";
-      }, 2800);
-    }
-
     document.querySelectorAll("#wheelTabs .tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (isSpinning) return;
@@ -797,22 +882,43 @@
     });
 
     document.getElementById("spinBtn").addEventListener("click", spinWheel);
+    document.getElementById("addOptionBtn").addEventListener("click", addOption);
+    document.getElementById("newOptionInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") addOption();
+    });
 
     document.getElementById("addToDraftBtn").addEventListener("click", () => {
       if (!lastPicked) return;
       const bodyInput = document.getElementById("draftBody");
       const line = `- ${lastPicked.category}: ${lastPicked.value}`;
       bodyInput.value = bodyInput.value.trim() ? `${bodyInput.value.trim()}\n${line}` : line;
-      setStatus("Hasil roda ditambahkan ke draf.");
+      setStatus("Hasil roda ditambahkan ke catatan cepat.");
     });
 
-    document.getElementById("addOptionBtn").addEventListener("click", addOption);
-    document.getElementById("newOptionInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") addOption();
+    document.getElementById("sendToStudioBtn").addEventListener("click", () => {
+      if (!lastPicked) return;
+      const proj = createEmptyProject(lastPicked.value, `Ide dari ${lastPicked.category}: ${lastPicked.value}`);
+      projects.unshift(proj);
+      activeProjectId = proj.id;
+      saveProjects();
+      renderProjectSelect();
+      loadActiveProjectToForm();
+      switchView("studioView");
+      setStudioStatus("Proyek cerita baru dibuat dari hasil roda!");
     });
+
+    /* TIMER & BANK IDE */
+    function setWarmupPrompt() {
+      document.getElementById("warmupPrompt").textContent = WARMUPS[Math.floor(Math.random() * WARMUPS.length)];
+    }
+
+    function updateTimerDisplay() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+    }
 
     document.getElementById("newPromptBtn").addEventListener("click", setWarmupPrompt);
-
     document.getElementById("startTimerBtn").addEventListener("click", () => {
       if (timerInterval) {
         clearInterval(timerInterval);
@@ -842,38 +948,9 @@
       document.getElementById("startTimerBtn").textContent = "Mulai 3 Menit";
     });
 
-    function buildGuideText() {
-      const p = document.getElementById("guidePremise").value.trim();
-      const c = document.getElementById("guideConflict").value.trim();
-      const e = document.getElementById("guideEnding").value.trim();
-      const parts = [];
-      if (p) parts.push(`- Inti/Premis: ${p}`);
-      if (c) parts.push(`- Konflik/Menariknya: ${c}`);
-      if (e) parts.push(`- Akhir/Pesan: ${e}`);
-      return parts.join("\n");
-    }
-
-    document.getElementById("mergeGuideBtn").addEventListener("click", () => {
-      const guideText = buildGuideText();
-      if (!guideText) {
-        setStatus("Isi minimal satu pertanyaan panduan dulu.");
-        return;
-      }
-      const bodyInput = document.getElementById("draftBody");
-      bodyInput.value = bodyInput.value.trim() ? `${bodyInput.value.trim()}\n\n${guideText}` : guideText;
-      document.getElementById("guidePremise").value = "";
-      document.getElementById("guideConflict").value = "";
-      document.getElementById("guideEnding").value = "";
-      setStatus("Panduan 3 pertanyaan digabungkan ke draf.");
-    });
-
     document.getElementById("saveIdeaBtn").addEventListener("click", () => {
       const title = document.getElementById("draftTitle").value.trim() || `Ide ${wheels[activeWheelKey].label}`;
-      const guideText = buildGuideText();
-      let body = document.getElementById("draftBody").value.trim();
-      if (guideText) {
-        body = body ? `${body}\n\n${guideText}` : guideText;
-      }
+      const body = document.getElementById("draftBody").value.trim();
       if (!body) {
         setStatus("Tulis dulu isi idenya sebelum disimpan.");
         return;
@@ -881,7 +958,6 @@
       const ideas = loadIdeas();
       ideas.unshift({
         id: String(Date.now()),
-        mode: activeWheelKey,
         modeLabel: wheels[activeWheelKey].label,
         title,
         body,
@@ -890,39 +966,250 @@
       saveIdeas(ideas);
       document.getElementById("draftTitle").value = "";
       document.getElementById("draftBody").value = "";
-      document.getElementById("guidePremise").value = "";
-      document.getElementById("guideConflict").value = "";
-      document.getElementById("guideEnding").value = "";
       renderIdeas();
-      setStatus("Ide berhasil disimpan!");
+      setStatus("Ide berhasil disimpan ke Bank Ide!");
     });
 
-    document.getElementById("searchInput").addEventListener("input", renderIdeas);
+    function renderIdeas() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const ideas = loadIdeas().filter((idea) => {
+        if (!query) return true;
+        return (
+          idea.title.toLowerCase().includes(query) ||
+          idea.body.toLowerCase().includes(query) ||
+          idea.modeLabel.toLowerCase().includes(query)
+        );
+      });
 
-    document.getElementById("exportMdBtn").addEventListener("click", () => {
-      const ideas = loadIdeas();
+      const list = document.getElementById("ideaList");
       if (ideas.length === 0) {
-        setStatus("Belum ada ide untuk diekspor.");
+        list.innerHTML = `<div class="empty-state">Belum ada ide tersimpan. Putar roda atau tulis catatan cepat terlebih dahulu.</div>`;
         return;
       }
+
+      list.innerHTML = ideas
+        .map(
+          (idea) => `
+          <article class="idea-card">
+            <div class="idea-meta">
+              <span class="tag">${escapeHtml(idea.modeLabel)}</span>
+              <span>${idea.date}</span>
+            </div>
+            <div class="idea-title">${escapeHtml(idea.title)}</div>
+            <div class="idea-body">${escapeHtml(idea.body)}</div>
+            <div class="row" style="margin-top: 10px; margin-bottom: 0;">
+              <button class="btn btn-secondary btn-small" onclick="promoteIdeaToStudio('${idea.id}')">Kembangkan di Studio</button>
+              <button class="btn btn-secondary btn-small" onclick="deleteIdea('${idea.id}')">Hapus</button>
+            </div>
+          </article>`
+        )
+        .join("");
+    }
+
+    window.promoteIdeaToStudio = (id) => {
+      const idea = loadIdeas().find((i) => i.id === id);
+      if (!idea) return;
+      const proj = createEmptyProject(idea.title, idea.body);
+      projects.unshift(proj);
+      activeProjectId = proj.id;
+      saveProjects();
+      renderProjectSelect();
+      loadActiveProjectToForm();
+      switchView("studioView");
+      setStudioStatus("Ide dimuat ke Studio Cerita.");
+    };
+
+    window.deleteIdea = (id) => {
+      saveIdeas(loadIdeas().filter((i) => i.id !== id));
+      renderIdeas();
+    };
+
+    document.getElementById("searchInput").addEventListener("input", renderIdeas);
+    document.getElementById("exportMdBtn").addEventListener("click", () => {
+      const ideas = loadIdeas();
+      if (ideas.length === 0) return;
       const md = ideas
         .map((i) => `## ${i.title}\n- **Kategori:** ${i.modeLabel}\n- **Tanggal:** ${i.date}\n\n${i.body}\n`)
         .join("\n---\n\n");
-      const blob = new Blob([`# Bank Ide Menulis\n\n${md}`], { type: "text/markdown;charset=utf-8" });
+      downloadText("bank-ide-menulis.md", `# Bank Ide Menulis\n\n${md}`);
+    });
+
+    /* STUDIO CERITA */
+    const STUDIO_FIELDS = [
+      ["storyTitle", "title"],
+      ["storyPremise", "premise"],
+      ["charName", "charName"],
+      ["charWant", "charWant"],
+      ["charFlaw", "charFlaw"],
+      ["charHabit", "charHabit"],
+      ["plotStart", "plotStart"],
+      ["plotTrigger", "plotTrigger"],
+      ["plotChoice", "plotChoice"],
+      ["plotEnd", "plotEnd"],
+      ["storyDraft", "draft"]
+    ];
+
+    function getActiveProject() {
+      return projects.find((p) => p.id === activeProjectId) || projects[0];
+    }
+
+    function renderProjectSelect() {
+      const select = document.getElementById("projectSelect");
+      select.innerHTML = projects
+        .map((p) => `<option value="${p.id}" ${p.id === activeProjectId ? "selected" : ""}>${escapeHtml(p.title || "Tanpa Judul")}</option>`)
+        .join("");
+    }
+
+    function loadActiveProjectToForm() {
+      const p = getActiveProject();
+      if (!p) return;
+      STUDIO_FIELDS.forEach(([elId, key]) => {
+        document.getElementById(elId).value = p[key] || "";
+      });
+    }
+
+    STUDIO_FIELDS.forEach(([elId, key]) => {
+      document.getElementById(elId).addEventListener("input", (e) => {
+        const p = getActiveProject();
+        if (!p) return;
+        p[key] = e.target.value;
+        p.updatedAt = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+        saveProjects();
+        if (key === "title") renderProjectSelect();
+      });
+    });
+
+    document.getElementById("projectSelect").addEventListener("change", (e) => {
+      activeProjectId = e.target.value;
+      loadActiveProjectToForm();
+    });
+
+    document.getElementById("newProjectBtn").addEventListener("click", () => {
+      const p = createEmptyProject(`Cerita Baru ${projects.length + 1}`, "");
+      projects.unshift(p);
+      activeProjectId = p.id;
+      saveProjects();
+      renderProjectSelect();
+      loadActiveProjectToForm();
+      setStudioStatus("Proyek cerita baru dibuat.");
+    });
+
+    document.getElementById("deleteProjectBtn").addEventListener("click", () => {
+      if (projects.length <= 1) {
+        setStudioStatus("Sisakan minimal 1 proyek cerita.");
+        return;
+      }
+      projects = projects.filter((p) => p.id !== activeProjectId);
+      activeProjectId = projects[0].id;
+      saveProjects();
+      renderProjectSelect();
+      loadActiveProjectToForm();
+      setStudioStatus("Proyek dihapus.");
+    });
+
+    document.getElementById("exportProjectBtn").addEventListener("click", () => {
+      const p = getActiveProject();
+      const md = [
+        `# ${p.title || "Cerita Tanpa Judul"}`,
+        `\n## Ide Awal\n${p.premise || "-"}`,
+        `\n## Karakter Utama\n- **Tokoh:** ${p.charName || "-"}\n- **Keinginan:** ${p.charWant || "-"}\n- **Kelemahan:** ${p.charFlaw || "-"}\n- **Kebiasaan Khas:** ${p.charHabit || "-"}`,
+        `\n## Alur 4 Titik\n1. **Awal:** ${p.plotStart || "-"}\n2. **Pemicu:** ${p.plotTrigger || "-"}\n3. **Pilihan Sulit:** ${p.plotChoice || "-"}\n4. **Akhir:** ${p.plotEnd || "-"}`,
+        `\n## Draf Cerita\n${p.draft || "-"}`
+      ].join("\n");
+      const slug = (p.title || "cerita").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+      downloadText(`${slug}.md`, md);
+      setStudioStatus("Cerita diekspor ke Markdown.");
+    });
+
+    /* ASISTEN AI PENDAMPING (BUKAN FULL-AI) */
+    const keyInput = document.getElementById("geminiKeyInput");
+    keyInput.value = localStorage.getItem(GEMINI_KEY_STORAGE) || "";
+    keyInput.addEventListener("input", () => {
+      localStorage.setItem(GEMINI_KEY_STORAGE, keyInput.value.trim());
+    });
+
+    window.askAssistant = async (taskType) => {
+      const p = getActiveProject();
+      const output = document.getElementById("aiOutputBox");
+      const contextSummary = `Judul: ${p.title || "-"}\nPremis: ${p.premise || "-"}\nTokoh: ${p.charName || "-"} (Ingin: ${p.charWant || "-"}, Takut/Lemah: ${p.charFlaw || "-"}, Kebiasaan: ${p.charHabit || "-"})\nAlur: Awal=${p.plotStart || "-"} | Pemicu=${p.plotTrigger || "-"} | Pilihan=${p.plotChoice || "-"} | Akhir=${p.plotEnd || "-"}\nDraf sejauh ini: ${(p.draft || "").slice(-400) || "-"}`;
+
+      const instructions = {
+        character: "Bantu aku mempertajam karakter ini agar terasa nyata dan manusiawi. JANGAN menulis ceritanya. Berikan saja 3 pertanyaan pancingan singkat dan 2 ide detail kecil yang cocok dengan karakter ini.",
+        plot: "Bantu aku menyambung alur cerita ini. JANGAN menulis paragraf ceritanya. Berikan saja 3 opsi arah kejadian berikutnya (masing-masing 1-2 kalimat) yang tetap terasa realistis dan sesuai pengalaman manusia.",
+        bridge: "Aku macet di bagian tengah dan bingung bagaimana menyambungkan draf sejauh ini menuju akhir cerita tanpa terasa rancu. JANGAN menulis ceritanya. Berikan saja 3 langkah jembatan adegan singkat (poin-poin 1 kalimat) dari kondisi draf sekarang menuju akhir yang kuinginkan.",
+        unstuck: "Aku sedang macet menulis bagian ini. JANGAN lanjutkan ceritanya secara penuh. Berikan saja 2 ide kalimat pembuka/jembatan singkat dan 2 pertanyaan untuk membantuku menulis dengan suaraku sendiri."
+      };
+
+      const promptText = `Kamu adalah rekan diskusi menulis berbahasa Indonesia. Gaya penulis: cerita realistis berbasis pengalaman pribadi, tidak berlebihan.\n\nData cerita penulis:\n${contextSummary}\n\nPermintaan:\n${instructions[taskType]}`;
+
+      const apiKey = keyInput.value.trim();
+      if (!apiKey) {
+        output.textContent = `[Mode Prompt Siap Salin — tanpa API Key]\n\nSalin teks di bawah ini ke chat AI, supaya AI membantu sebagai rekan diskusi (bukan menulis penuh):\n\n---\n${promptText}`;
+        return;
+      }
+
+      output.textContent = "Sedang meminta saran pemancing dari AI...";
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        output.textContent = reply || `Gagal mendapat respons AI: ${data?.error?.message || "Coba periksa API key kamu."}`;
+      } catch (err) {
+        output.textContent = `Terjadi kendala koneksi: ${err.message}`;
+      }
+    };
+
+    document.getElementById("copyAiBtn").addEventListener("click", async () => {
+      const text = document.getElementById("aiOutputBox").textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        setStudioStatus("Teks disalin!");
+      } catch {
+        setStudioStatus("Gagal menyalin otomatis, blok teks lalu Ctrl+C.");
+      }
+    });
+
+    function downloadText(filename, content) {
+      const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "bank-ide-menulis.md";
+      a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
-      setStatus("File bank-ide-menulis.md diunduh.");
-    });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setStatus(msg) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2800);
+    }
+
+    function setStudioStatus(msg) {
+      const el = document.getElementById("studioStatus");
+      el.textContent = msg;
+      setTimeout(() => { if (el.textContent === msg) el.textContent = ""; }, 2800);
+    }
 
     renderOptionChips();
     drawWheel();
     setWarmupPrompt();
     updateTimerDisplay();
     renderIdeas();
+    renderProjectSelect();
+    loadActiveProjectToForm();
   </script>
 </body>
 </html>
